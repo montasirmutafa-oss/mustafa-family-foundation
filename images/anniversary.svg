@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600">
+  <defs>
+    <linearGradient id="annivGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0e230f" />
+      <stop offset="50%" stop-color="#112A12" />
+      <stop offset="100%" stop-color="#1c441e" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="600" fill="url(#annivGrad)" />
+  <circle cx="950" cy="150" r="300" fill="#EEBA2B" opacity="0.04" />
+  <circle cx="200" cy="450" r="250" fill="#EEBA2B" opacity="0.04" />
+  <!-- Minimalist Emblem -->
+  <g transform="translate(450, 100)" opacity="0.95">
+    <circle cx="150" cy="150" r="130" fill="none" stroke="#EEBA2B" stroke-width="3" stroke-dasharray="8 6"/>
+    <text x="150" y="140" font-family="'Alata', sans-serif" font-size="72" fill="#EEBA2B" text-anchor="middle" font-weight="bold">23</text>
+    <text x="150" y="185" font-family="'Alata', sans-serif" font-size="18" fill="#FFFFFF" text-anchor="middle" letter-spacing="4">YEARS OF LOVE</text>
+    <path d="M70 210 Q150 240 230 210" stroke="#EEBA2B" stroke-width="4" fill="none"/>
+  </g>
+  <text x="600" y="470" font-family="'Alata', sans-serif" font-size="32" fill="#FFFFFF" text-anchor="middle" letter-spacing="3">DIDARUL MUSTAFA &amp; ROKSHAN ARA BEGUM</text>
+  <text x="600" y="515" font-family="sans-serif" font-size="18" fill="#EEBA2B" text-anchor="middle" letter-spacing="1">Commemorating 23 Years of Marriage — Established 22 September 2023</text>
+</svg>

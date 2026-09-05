@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Partnership &amp; Funding Requests | Mustafa Family Foundation</title>
+  <meta name="description" content="Submit a partnership or funding proposal to the Mustafa Family Foundation. Open to NGOs, social enterprises, community organizations, and individuals aligned with our mission.">
+  <meta name="keywords" content="NGO funding request Bangladesh, partnership proposal, social impact grant, Mustafa Family Foundation funding">
+  
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Skip link -->
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="site-header" id="site-header">
+    <div class="container header-container">
+      <a href="index.html" class="brand-logo" aria-label="Mustafa Family Foundation Homepage">
+        <img src="images/logo.png" alt="Mustafa Family Foundation Logo">
+        <div class="brand-text">
+          <span class="brand-name">MUSTAFA FAMILY</span>
+          <span class="brand-sub">FOUNDATION</span>
+        </div>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About Us</a></li>
+          <li><a href="programs.html" class="nav-link">Our Programs</a></li>
+          <li><a href="get-involved.html" class="nav-link">Get Involved</a></li>
+          <li><a href="partnerships.html" class="nav-link active">Partnerships</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+          <li><a href="get-involved.html" class="btn nav-cta-btn">Donate</a></li>
+        </ul>
+      </nav>
+
+      <button class="mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-drawer-overlay"></div>
+  <div class="mobile-drawer" aria-label="Mobile Navigation">
+    <div class="mobile-drawer-header">
+      <div class="brand-name" style="color:var(--gold);">MUSTAFA FAMILY FOUNDATION</div>
+    </div>
+    <ul class="mobile-nav-menu">
+      <li><a href="index.html" class="mobile-nav-link">Home</a></li>
+      <li><a href="about.html" class="mobile-nav-link">About Us</a></li>
+      <li><a href="programs.html" class="mobile-nav-link">Our Programs</a></li>
+      <li><a href="get-involved.html" class="mobile-nav-link">Get Involved</a></li>
+      <li><a href="partnerships.html" class="mobile-nav-link active">Partnerships</a></li>
+      <li><a href="contact.html" class="mobile-nav-link">Contact</a></li>
+    </ul>
+    <div class="mobile-drawer-footer">
+      <a href="get-involved.html" class="btn btn-primary" style="width:100%;">Donate Now</a>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- ==================== PAGE HERO ==================== -->
+    <section class="section section-dark" style="padding-top:140px; padding-bottom:70px;">
+      <div class="container text-center">
+        <div class="eyebrow animate-on-scroll">Collaborative Social Impact</div>
+        <h1 class="animate-on-scroll" style="color:var(--surface-white); margin-bottom:16px;">Partnership &amp; Funding Requests</h1>
+        <p class="lead-text animate-on-scroll" style="color:rgba(255,255,255,0.85); max-width:780px; margin:0 auto;">
+          We are open to receiving funding proposals and collaborative partnership applications from registered NGOs, social enterprises, community initiatives, and individuals aligned with our mission.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== FORM SECTION ==================== -->
+    <section class="section section-light" aria-labelledby="partnership-form-heading">
+      <div class="container container-narrow">
+        <div class="section-header text-center animate-on-scroll">
+          <div class="eyebrow eyebrow-dark">Application Form</div>
+          <h2 id="partnership-form-heading">Submit Your Proposal</h2>
+          <p class="lead-text">Please provide complete details regarding your organization, project objectives, beneficiaries, and resource requirements.</p>
+        </div>
+
+        <div class="form-card animate-on-scroll">
+          <div class="form-notice">
+            <strong>Eligibility Criteria:</strong> All requests must align with the Foundation's focus areas: education, nutrition/food security, healthcare aid, winter clothing relief, or sustainable community development.
+          </div>
+
+          <!-- 
+             ==================================================================
+             TODO: BACKEND / API INTEGRATION POINT
+             Configure form action (e.g. action="https://formspree.io/f/your-id" or custom backend endpoint)
+             ==================================================================
+          -->
+          <form id="partnership-form" data-validate="true" novalidate>
+            
+            <h3 style="font-size:1.25rem; color:var(--primary-green); margin-bottom:20px; border-bottom:2px solid var(--gold-subtle); padding-bottom:8px;">1. Applicant &amp; Organization Details</h3>
+
+            <div class="form-grid" style="margin-bottom:32px;">
+              
+              <div class="form-group">
+                <label for="applicant-name" class="form-label">Full Name <span class="required">*</span></label>
+                <input type="text" id="applicant-name" name="applicant_name" class="form-control" placeholder="e.g. Rahat Chowdhury" required>
+                <span class="form-error-msg">Please enter your full name.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="org-name" class="form-label">Organization / Initiative Name <span class="required">*</span></label>
+                <input type="text" id="org-name" name="organization_name" class="form-control" placeholder="e.g. Sunshine Youth Foundation" required>
+                <span class="form-error-msg">Please enter your organization or initiative name.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="email" class="form-label">Email Address <span class="required">*</span></label>
+                <input type="email" id="email" name="email" class="form-control" placeholder="name@organization.org" required>
+                <span class="form-error-msg">Please enter a valid email address.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="phone" class="form-label">Phone Number <span class="required">*</span></label>
+                <input type="tel" id="phone" name="phone" class="form-control" placeholder="+880 1700-000000" required>
+                <span class="form-error-msg">Please enter a valid contact phone number.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="org-type" class="form-label">Organization Type <span class="required">*</span></label>
+                <select id="org-type" name="organization_type" class="form-control" required>
+                  <option value="">-- Select Type --</option>
+                  <option value="NGO">Registered NGO</option>
+                  <option value="Social Enterprise">Social Enterprise</option>
+                  <option value="Community Organization">Community Organization / Club</option>
+                  <option value="Individual">Individual Changemaker</option>
+                  <option value="Other">Other Initiative</option>
+                </select>
+                <span class="form-error-msg">Please select an organization type.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="location" class="form-label">Location / Operating District <span class="required">*</span></label>
+                <input type="text" id="location" name="location" class="form-control" placeholder="e.g. Chattogram, Bangladesh" required>
+                <span class="form-error-msg">Please specify the location or district.</span>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="website" class="form-label">Website / Social Media Link</label>
+                <input type="url" id="website" name="website" class="form-control" placeholder="https://facebook.com/your-page or website link">
+              </div>
+
+            </div>
+
+            <h3 style="font-size:1.25rem; color:var(--primary-green); margin-bottom:20px; border-bottom:2px solid var(--gold-subtle); padding-bottom:8px;">2. Proposal &amp; Resource Details</h3>
+
+            <div class="form-grid">
+              
+              <div class="form-group">
+                <label for="request-type" class="form-label">Request Type <span class="required">*</span></label>
+                <select id="request-type" name="request_type" class="form-control" required>
+                  <option value="">-- Select Request Type --</option>
+                  <option value="Financial Funding">Financial Funding / Grant</option>
+                  <option value="Joint Program Execution">Joint Program Co-Execution</option>
+                  <option value="Supply Distribution">Supply Distribution (Food / Winter / Medical)</option>
+                  <option value="Volunteer Support">Volunteer Support</option>
+                  <option value="Other">Other Partnership</option>
+                </select>
+                <span class="form-error-msg">Please select a request type.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="project-title" class="form-label">Project / Initiative Title <span class="required">*</span></label>
+                <input type="text" id="project-title" name="project_title" class="form-control" placeholder="e.g. Winter Blanket Drive for Rural Elders" required>
+                <span class="form-error-msg">Please provide a project title.</span>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="project-desc" class="form-label">Project Description <span class="required">*</span></label>
+                <textarea id="project-desc" name="project_description" rows="4" class="form-control" placeholder="Provide a clear summary of the planned project, key activities, and objectives..." required></textarea>
+                <span class="form-error-msg">Please enter a project description.</span>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="problem-addressed" class="form-label">Problem Being Addressed <span class="required">*</span></label>
+                <textarea id="problem-addressed" name="problem_addressed" rows="3" class="form-control" placeholder="What specific hardship, challenge, or gap does this project address in the target community?" required></textarea>
+                <span class="form-error-msg">Please describe the problem being addressed.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="beneficiaries" class="form-label">Target Beneficiaries <span class="required">*</span></label>
+                <input type="text" id="beneficiaries" name="target_beneficiaries" class="form-control" placeholder="e.g. 150 primary school students" required>
+                <span class="form-error-msg">Please specify the target beneficiaries.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="estimated-budget" class="form-label">Estimated Budget / Resource Request <span class="required">*</span></label>
+                <input type="text" id="estimated-budget" name="estimated_budget" class="form-control" placeholder="e.g. BDT 50,000 or 100 Blanket Kits" required>
+                <span class="form-error-msg">Please specify the estimated budget or resource request.</span>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="expected-impact" class="form-label">Expected Impact &amp; Timeline <span class="required">*</span></label>
+                <textarea id="expected-impact" name="expected_impact" rows="3" class="form-control" placeholder="Outline expected outcomes, metrics for success, and proposed execution dates..." required></textarea>
+                <span class="form-error-msg">Please outline the expected impact and timeline.</span>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="additional-info" class="form-label">Additional Links / Google Drive Proposal Attachment</label>
+                <input type="url" id="additional-info" name="additional_info" class="form-control" placeholder="Link to detailed PDF proposal or supporting document folder">
+              </div>
+
+              <div class="form-group full-width" style="margin-top:12px;">
+                <label class="form-checkbox-label">
+                  <input type="checkbox" id="consent-check" name="consent" required>
+                  <span>I confirm that all information provided is accurate, truthful, and aligns with the mission and humanitarian values of the Mustafa Family Foundation. <span class="required">*</span></span>
+                </label>
+                <span class="form-error-msg">You must accept the terms before submitting.</span>
+              </div>
+
+            </div>
+
+            <div style="margin-top:36px; text-align:center;">
+              <button type="submit" class="btn btn-primary" style="padding:16px 36px; font-size:1.05rem;">Submit Partnership Request</button>
+            </div>
+
+          </form>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand-name" style="color:var(--gold); font-size:1.3rem;">MUSTAFA FAMILY FOUNDATION</div>
+          <p>
+            Established on 22 September 2023 by Montasir Mustafa in honor of the 23rd wedding anniversary of Didarul Mustafa and Rokshan Ara Begum.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="programs.html">Our Programs</a></li>
+            <li><a href="get-involved.html">Get Involved</a></li>
+            <li><a href="partnerships.html">Partnership Requests</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Our Work</h4>
+          <ul class="footer-links">
+            <li><a href="programs.html#education">Educational Support</a></li>
+            <li><a href="programs.html#food-assistance">Food Assistance</a></li>
+            <li><a href="programs.html#winter-support">Winter Clothing Relief</a></li>
+            <li><a href="programs.html#healthcare">Healthcare Aid</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Contact &amp; Connect</h4>
+          <ul class="footer-links" style="color:rgba(255,255,255,0.75);">
+            <li><strong>Email:</strong> [CONTACT EMAIL]</li>
+            <li><strong>Phone:</strong> [PHONE NUMBER]</li>
+            <li><strong>Address:</strong> [ADDRESS]</li>
+            <li><strong>Social:</strong> [Social links to be added]</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 Mustafa Family Foundation. All rights reserved.</div>
+        <div>mustafafamilyfoundation.com</div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Back to top">&uarr;</button>
+  <script src="js/main.js"></script>
+</body>
+</html>

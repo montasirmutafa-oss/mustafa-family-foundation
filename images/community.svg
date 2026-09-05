@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <rect width="800" height="500" fill="#143015" />
+  <g transform="translate(250, 100)">
+    <!-- Community ring of people -->
+    <circle cx="150" cy="80" r="28" fill="#EEBA2B" />
+    <circle cx="70" cy="160" r="24" fill="#FFFFFF" opacity="0.9" />
+    <circle cx="230" cy="160" r="24" fill="#FFFFFF" opacity="0.9" />
+    <path d="M100 130 Q150 170 200 130" stroke="#EEBA2B" stroke-width="8" fill="none"/>
+    <path d="M40 240 Q150 300 260 240" stroke="#EEBA2B" stroke-width="6" fill="none"/>
+  </g>
+  <text x="400" y="420" font-family="'Alata', sans-serif" font-size="28" fill="#FFFFFF" text-anchor="middle" letter-spacing="2">SUSTAINABLE COMMUNITY INITIATIVES</text>
+  <text x="400" y="455" font-family="sans-serif" font-size="16" fill="#EEBA2B" text-anchor="middle" opacity="0.9">Long-term Social Impact &amp; Empowerment</text>
+</svg>
