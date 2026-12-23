@@ -66,7 +66,7 @@ const programs = (t) => [
 
 // How to give, and who is asking. Account details appear once they are in config.mjs.
 const steps = (t, c) => `<ol class="steps">
-  <li>${t(`In the bKash app${c.bkashOption ? `, tap ${c.bkashOption}, then` : ''} enter <strong>${c.bkash}</strong>.`, `বিকাশ অ্যাপে ${c.bkashOption ? `${c.bkashOption} চাপুন, তারপর ` : ''}<strong>${c.bkash}</strong> নম্বরটি দিন।`)}</li>
+  <li>${t(`In the bKash app${c.bkashOption ? `, tap <strong>${c.bkashOption}</strong>, then` : ''} enter <strong>${c.bkash}</strong>.${c.bkashOption === 'Send Money' ? ' It is a personal account, so Payment will not work.' : ''}`, `বিকাশ অ্যাপে ${c.bkashOption ? `<strong>${c.bkashOption === 'Send Money' ? 'সেন্ড মানি' : 'পেমেন্ট'}</strong> চাপুন, তারপর ` : ''}<strong>${c.bkash}</strong> নম্বরটি দিন।${c.bkashOption === 'Send Money' ? ' এটি পার্সোনাল অ্যাকাউন্ট, তাই পেমেন্ট অপশনে কাজ হবে না।' : ''}`)}</li>
   ${c.bkashName ? `<li>${t(`Check that the account name is <strong>${c.bkashName}</strong>.`, `অ্যাকাউন্টের নাম <strong>${c.bkashName}</strong> কি না, মিলিয়ে নিন।`)}</li>` : ''}
   <li>${t('Enter the amount and confirm. Never share your PIN or a one-time code with anyone, including us.', 'টাকার পরিমাণ দিয়ে নিশ্চিত করুন। পিন বা ওটিপি কাউকে বলবেন না, আমাদেরও না।')}</li>
   <li>${t('Keep the transaction ID and tell us which program it is for.', 'লেনদেন নম্বরটি (TrxID) রেখে দিন, আর কোন কার্যক্রমের জন্য দিলেন আমাদের জানান।')}</li>
