@@ -22,7 +22,7 @@ function render(file, lang, hosted) {
   const full = file === 'index.html' ? page.title : `${page.title} | ${name}`;
   const nav = [
     ['about.html', t('About', 'পরিচিতি')], ['programs.html', t('Programs', 'কার্যক্রম')],
-    ['get-involved.html', t('Get involved', 'যুক্ত হোন')], ['gift.html', t('Gift card', 'উপহার কার্ড')], ['partnerships.html', t('Partnerships', 'অংশীদারত্ব')],
+    ['get-involved.html', t('Get involved', 'যুক্ত হোন')], ['gift.html', t('Anniversary card', 'বার্ষিকীর কার্ড')], ['partnerships.html', t('Partnerships', 'অংশীদারত্ব')],
     ['contact.html', t('Contact', 'যোগাযোগ')],
   ];
   const brand = `<a class="brand" href="index.html">${mark()}<span>${t('Mustafa Family<br>Foundation', 'মোস্তফা ফ্যামিলি<br>ফাউন্ডেশন')}</span></a>`;
@@ -38,10 +38,10 @@ function render(file, lang, hosted) {
   const inner = `<a class="skip" href="#main">${t('Skip to content', 'মূল অংশে যান')}</a>
 <header class="head"><div class="wrap">
   ${brand}
+  ${other}
   <button class="menu" type="button" aria-expanded="false" aria-controls="nav">${t('Menu', 'মেনু')}</button>
   <nav class="nav" id="nav" aria-label="${t('Main', 'প্রধান')}">
     ${nav.map(([h, l]) => `<a href="${h}"${h === file ? ' aria-current="page"' : ''}>${l}</a>`).join('\n    ')}
-    ${other}
     <a class="btn gold" href="get-involved.html#donate">${t('Donate', 'দান করুন')}</a>
   </nav>
 </div></header>
@@ -54,7 +54,7 @@ function render(file, lang, hosted) {
     <div><h2>${t('Programs', 'কার্যক্রম')}</h2><ul>${[['education', t('Education', 'শিক্ষা')], ['food-assistance', t('Food', 'খাদ্য')], ['winter-support', t('Winter', 'শীত')], ['healthcare', t('Healthcare', 'স্বাস্থ্য')], ['humanitarian', t('Emergencies', 'দুর্যোগ')], ['community', t('Community', 'সমাজ')]].map(([h, l]) => `<li><a href="programs.html#${h}">${l}</a></li>`).join('')}</ul></div>
     <div><h2>${t('Contact', 'যোগাযোগ')}</h2><ul><li><a href="mailto:${c.email}">${c.email}</a></li><li><a href="tel:${c.phoneIntl}">${c.phone}</a></li><li>${t('Chattogram, Bangladesh', 'চট্টগ্রাম, বাংলাদেশ')}</li>${c.socials.map(([n, u]) => `<li><a href="${u}">${n}</a></li>`).join('')}</ul></div>
   </div>
-  <p class="foot-end">© ${t(now.getFullYear(), String(now.getFullYear()).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]))} ${name}</p>
+  <p class="foot-end">${c.registration ? `${c.registration}<br>` : ''}© ${t(now.getFullYear(), String(now.getFullYear()).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]))} ${name}</p>
 </div></footer>
 <script type="application/json" id="ui-text">${JSON.stringify(uiText(t, c)).replaceAll('<', '\\u003c')}</script>`;
   if (hosted) return { title: full, inner };
@@ -86,9 +86,10 @@ function render(file, lang, hosted) {
 <link rel="apple-touch-icon" href="${up}assets/apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="${up}fonts/${t('alata', 'anek-bengali')}.woff2">
 <link rel="stylesheet" href="${up}css/style.css">
+<script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">${JSON.stringify(org)}</script>
 </head>
-<body data-email="${c.email}" data-endpoint="${c.formEndpoint}">
+<body data-email="${c.email}" data-phone="${c.phoneIntl}" data-endpoint="${c.formEndpoint}">
 ${inner}
 <script src="${up}js/main.js" defer></script>
 ${body.includes('data-cloth') ? `<script src="${up}js/kantha.js" defer></script>\n` : ''}${file === 'gift.html' ? `<script src="${up}js/card.js" defer></script>\n` : ''}</body>
@@ -107,7 +108,7 @@ if (at > 0) {
     return `<template id="view-${id}" data-title="${v.title}" data-lang="${lang}">${v.inner.replaceAll('src="../', 'src="')}</template>`;
   }));
   for (const d of ['css', 'js', 'fonts', 'images']) mkdirSync(`${dir}/${d}`, { recursive: true });
-  for (const f of ['css/style.css', 'js/main.js', 'js/kantha.js', 'js/card.js', 'js/hosted.js', 'fonts/alata.woff2', 'fonts/anek-latin.woff2', 'fonts/anek-bengali.woff2', 'images/founder.webp']) copyFileSync(f, `${dir}/${f}`);
+  for (const f of ['css/style.css', 'js/main.js', 'js/kantha.js', 'js/card.js', 'js/hosted.js', 'fonts/alata.woff2', 'fonts/anek-latin.woff2', 'fonts/anek-bengali.woff2', 'images/founder.webp', 'images/founder-face.webp']) copyFileSync(f, `${dir}/${f}`);
   writeFileSync(`${dir}/index.html`, `<!DOCTYPE html>
 <html lang="en" data-hosted="1">
 <head>
@@ -117,8 +118,9 @@ if (at > 0) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#112a12">
 <link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
-<body data-email="${c.email}" data-endpoint="${c.formEndpoint}">
+<body data-email="${c.email}" data-phone="${c.phoneIntl}" data-endpoint="${c.formEndpoint}">
 <div id="site"></div>
 ${views.join('\n')}
 <script src="js/main.js"></script>

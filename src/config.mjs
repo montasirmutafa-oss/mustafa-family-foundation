@@ -6,6 +6,12 @@ export default {
   phoneIntl: '+8801701256639',
   bkash: '01701256639',
 
+  // Fill these in to show them beside the bKash number and in the footer. Donors
+  // look for them, so they matter more than anything else on this page.
+  bkashName: '',     // the name on the bKash account
+  bkashOption: '',   // what to tap in the bKash app: 'Send Money' or 'Payment'
+  registration: '',  // for example 'NGO Affairs Bureau registration no. 1234'
+
   // Where the forms are delivered. Paste a Formspree (or similar) URL, e.g.
   // 'https://formspree.io/f/abcdwxyz'. While this is empty, the forms open the
   // visitor's own email app with the message already written.

@@ -73,6 +73,7 @@ p { text-wrap: pretty; }
 .nav .btn { min-height: 2.75rem; padding: .4rem 1.35rem; }
 .lang { font-family: 'Noto Sans Bengali', 'Nirmala UI', 'Kohinoor Bangla', 'Bangla Sangam MN', var(--text); }
 :lang(bn) .lang { font-family: var(--text); }
+.head > .wrap > .lang { text-decoration: none; padding: .5rem .25rem; font-weight: 600; }
 .menu { display: none; min-height: 2.75rem; padding: .3rem 1rem; background: none; border: 1.5px solid var(--forest); border-radius: 5px; font-weight: 600; }
 
 /* Cloth */
@@ -96,18 +97,11 @@ p { text-wrap: pretty; }
 
 /* Home hero */
 .hero { min-height: min(49rem, calc(100svh - 4.75rem)); display: grid; }
-.hero .wrap { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 5vw, 5rem); padding-block: 3.5rem; }
-.hero h1 { max-width: 11em; }
+.hero .wrap { width: 100%; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 5vw, 5rem); padding-block: 3.5rem; }
+.hero h1 { max-width: 12em; font-size: clamp(2.3rem, 1.4rem + 3.1vw, 4rem); }
 .hero .stack > * + * { margin-top: 1.6rem; }
 .hero .text { width: fit-content; }
-.wheel { position: relative; width: min(100%, 36rem); aspect-ratio: 1; margin-inline: auto; }
-.wheel > .motif { position: absolute; width: 37%; left: 31.5%; top: 31.5%; }
-.wheel a { position: absolute; width: 22%; left: 50%; top: 50%; text-align: center; text-decoration: none; font-weight: 500; font-size: 1rem; line-height: 1.2; translate: calc(-50% + cos(var(--a)) * 40cqi) calc(-50% + sin(var(--a)) * 40cqi); }
-.wheel-box { container-type: inline-size; }
-.wheel a span { display: inline-block; margin-top: .35rem; border-bottom: 1.5px dashed transparent; }
-.wheel a:hover span { border-color: var(--gold); }
-.wheel a .motif { transition: rotate .35s; }
-.wheel a:hover .motif { rotate: -5deg; }
+.hero .motif { width: min(100%, 27rem); margin-inline: auto; }
 
 /* The quilt of programs */
 .quilt { display: grid; grid-template-columns: repeat(3, 1fr); }
@@ -144,6 +138,23 @@ p { text-wrap: pretty; }
 
 .bkash h1 { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.4rem); }
 .bkash .number { font-size: clamp(2.6rem, 1rem + 6.6vw, 6rem); }
+
+/* Who is asking, how to give, and how to get help */
+.vouch { display: grid; grid-template-columns: 6rem 1fr; gap: 1.25rem; align-items: start; }
+.vouch img { width: 6rem; height: 6rem; border-radius: 4px; }
+h2 + .vouch, h2 + .steps { margin-top: 1.5rem; }
+.vouch p + p { margin-top: .5rem; }
+.steps { counter-reset: step; display: grid; gap: 1.1rem; }
+.steps li { counter-increment: step; display: block; position: relative; padding-left: 3.2rem; min-height: 2.2rem; }
+.steps li::before { content: counter(step); position: absolute; left: 0; top: -.1rem; width: 2.2rem; height: 2.2rem; display: grid; place-items: center; background: var(--gold); color: var(--forest); font-weight: 650; border-radius: 4px; }
+:lang(bn) .steps li::before { content: counter(step, bengali); }
+.need { background: var(--red); color: #fff; padding-block: clamp(3rem, 6vw, 5rem); }
+.need :focus-visible { outline-color: #fff; }
+.need .btn { background: #fff; color: var(--red); font-size: 1.25rem; }
+.ready { display: grid; gap: .4rem; }
+.ready li { position: relative; padding-left: 1.6rem; }
+.ready li::before { content: ''; position: absolute; left: 0; top: .78em; width: .95rem; border-top: 3px solid var(--gold); }
+.contact .big { font: 400 2rem/1.3 var(--display); }
 
 /* Inner page heading */
 .title { display: grid; }
@@ -218,7 +229,8 @@ details p { padding-bottom: 1.4rem; max-width: 42rem; }
 .card { container-type: inline-size; aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 5%; text-align: center; border-radius: 4px; }
 .card .motif { width: 50%; }
 .card-text { max-width: 84%; padding-inline: 2%; }
-.card p { white-space: nowrap; line-height: 1.35; }
+.card p { line-height: 1.35; text-wrap: balance; }
+html:not(.js) .card { display: none; }
 .card-names { font-family: var(--display); font-size: 7cqi; }
 .card-years { font-size: 5cqi; }
 .card-from { font-size: 4cqi; }
@@ -241,10 +253,13 @@ details p { padding-bottom: 1.4rem; max-width: 42rem; }
 .foot-end { margin-top: 3rem; padding-top: 1.4rem; border-top: 1.5px dashed #4a6748; font-size: 1rem; }
 
 @media (max-width: 78rem) {
-  .menu { display: block; }
-  .nav { display: none; position: absolute; inset: 100% 0 auto; flex-direction: column; align-items: stretch; gap: 0; padding: .75rem var(--gutter) 1.75rem; background: #fff; border-bottom: 1px solid var(--line); max-height: calc(100dvh - 4.75rem); overflow: auto; }
-  .nav.open { display: flex; }
-  .nav a:not(.btn) { padding-block: .8rem; font-size: 1.25rem; border-bottom: 1.5px dashed var(--line); }
+  .js .menu { display: block; }
+  html:not(.js) .head { position: static; }
+  html:not(.js) .head .wrap { flex-wrap: wrap; padding-block: .75rem; }
+  html:not(.js) .nav { flex-wrap: wrap; gap: .25rem 1.25rem; }
+  .js .nav { display: none; position: absolute; inset: 100% 0 auto; flex-direction: column; align-items: stretch; gap: 0; padding: .75rem var(--gutter) 1.75rem; background: #fff; border-bottom: 1px solid var(--line); max-height: calc(100dvh - 4.75rem); overflow: auto; }
+  .js .nav.open { display: flex; }
+  .js .nav a:not(.btn) { padding-block: .8rem; font-size: 1.25rem; border-bottom: 1.5px dashed var(--line); }
   .nav a[aria-current] { color: var(--red); }
   .nav .btn { margin-top: 1.25rem; min-height: 3.25rem; }
   .foot-grid { grid-template-columns: 1fr 1fr; }
@@ -256,7 +271,8 @@ details p { padding-bottom: 1.4rem; max-width: 42rem; }
   .apply > .stack { position: static; }
   .hero { min-height: 0; }
   .pay > :nth-child(n) { padding-inline: var(--gutter); }
-  .hero .wrap { padding-block: 2.75rem 3.5rem; gap: 2.5rem; }
+  .hero .wrap { padding-block: 2.5rem 2.75rem; gap: 2.25rem; }
+  .hero .motif { width: 11rem; }
   .quilt { grid-template-columns: 1fr 1fr; }
   .program .cloth { min-height: 17rem; }
   .program .cloth .motif { width: 9.5rem; }
@@ -267,7 +283,6 @@ details p { padding-bottom: 1.4rem; max-width: 42rem; }
   .patch .motif { width: 6.5rem; }
   .patch h3 { font-size: 1.25rem; }
   .patch p { font-size: 1rem; }
-  .wheel a { font-size: .95rem; }
   .title .wrap { grid-template-columns: 1fr; }
   .title .motif { width: 8rem; order: -1; }
   .gift .wrap { grid-template-columns: minmax(0, 1fr); }
@@ -278,7 +293,11 @@ details p { padding-bottom: 1.4rem; max-width: 42rem; }
   .years li { height: 4px; }
   .foot-grid { grid-template-columns: 1fr; }
   .btn { width: 100%; }
-  .head .brand { font-size: 1rem; }
+  .head .wrap { gap: .9rem; }
+  .head .brand { font-size: .95rem; gap: .6rem; }
+  .head .mark { width: 2.2rem; }
+  .head .brand span { white-space: nowrap; }
+  .menu { padding-inline: .75rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

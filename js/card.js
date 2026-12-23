@@ -9,11 +9,19 @@ window.startCard = async () => {
   const part = (n) => card.querySelector(`.card-${n}`);
   const digits = (n) => (bangla ? String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]) : String(n));
 
-  // Opens showing the gift that began the foundation.
-  f.names.value = bangla ? 'দিদারুল ও রোকশান' : 'Didarul and Rokshan';
-  f.from.value = bangla ? 'মোনতাসির' : 'Montasir';
-  f.names.maxLength = 60; f.from.maxLength = 40;
-  f.years.value = 23; f.years.min = 1; f.years.max = 99;
+  // Shown until the visitor adds their own: the anniversary that began the foundation.
+  const sample = bangla ? { names: 'দিদারুল ও রোকশান', from: 'মোনতাসির' } : { names: 'Didarul and Rokshan', from: 'Montasir' };
+  f.names.maxLength = 70; f.from.maxLength = 40; f.years.maxLength = 3;
+
+  const readYears = () => {
+    const s = f.years.value.trim().replace(/[০-৯]/g, (d) => '০১২৩৪৫৬৭৮৯'.indexOf(d));
+    return /^\d+$/.test(s) && +s >= 1 && +s <= 100 ? +s : null;
+  };
+  const flag = (input, bad) => {
+    const err = document.getElementById(`${input.id}-err`);
+    err.textContent = bad ? err.dataset.msg : '';
+    if (bad) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+  };
 
   const petals = (count, base, tip, width, fill, thread, turn = 0) => {
     const mid = (base + tip) / 2, x = 60;
@@ -31,27 +39,47 @@ window.startCard = async () => {
       + `<path class="p f-gold" d="${disc}"/><path class="s t-red" d="${disc}"/>`;
   };
 
-  const fit = (el) => {
-    el.style.fontSize = '';
-    const room = card.clientWidth * 0.7, wide = el.scrollWidth;
-    const range = document.createRange();
-    range.selectNodeContents(el);
-    const need = Math.max(range.getBoundingClientRect().width, wide > room ? wide : 0);
-    if (need > room) el.style.fontSize = `${(parseFloat(getComputedStyle(el).fontSize) * room) / need}px`;
+  // The words of an element, grouped into the lines they are shown on.
+  const lines = (el) => {
+    const node = el.firstChild, out = [];
+    if (!node) return out;
+    for (const m of node.data.matchAll(/\S+/g)) {
+      const r = document.createRange();
+      r.setStart(node, m.index); r.setEnd(node, m.index + m[0].length);
+      const b = r.getBoundingClientRect(), last = out.at(-1);
+      if (last && Math.abs(last.mid - (b.top + b.height / 2)) < b.height / 2) { last.text += ` ${m[0]}`; last.right = b.right; }
+      else out.push({ text: m[0], mid: b.top + b.height / 2, left: b.left, right: b.right });
+    }
+    return out;
   };
+  // Names may take two lines; everything else stays on one.
+  const fit = (el, most) => {
+    el.style.fontSize = '';
+    const room = card.clientWidth * 0.76;
+    for (let i = 0; i < 25; i++) {
+      const now = lines(el);
+      if (now.length <= most && now.every((l) => l.right - l.left <= room)) return;
+      el.style.fontSize = `${parseFloat(getComputedStyle(el).fontSize) * 0.93}px`;
+    }
+  };
+  const fitAll = () => { fit(part('names'), 2); fit(part('years'), 1); fit(part('from'), 1); };
 
-  let timer;
+  let timer, canSave = !document.documentElement.dataset.hosted;
   const update = (e) => {
-    const years = Math.min(99, Math.max(1, Math.round(+f.years.value) || 1));
-    const names = f.names.value.trim(), from = f.from.value.trim();
-    svg.innerHTML = flower(years);
+    const example = !f.names.value.trim() && !f.years.value.trim() && !f.from.value.trim();
+    const years = example ? 23 : readYears();
+    const names = example ? sample.names : f.names.value.trim();
+    const from = example ? sample.from : f.from.value.trim();
+    if (e?.target === f.years) flag(f.years, f.years.value.trim() && years === null);
+    if (e?.target === f.names && names) flag(f.names, false);
+    svg.innerHTML = flower(years ?? 23);
     part('names').textContent = names || '\u00a0';
-    part('years').textContent = years === 1 ? card.dataset.year : card.dataset.years.replace('{n}', () => digits(years));
+    part('years').textContent = years === null ? '\u00a0' : years === 1 ? card.dataset.year : card.dataset.years.replace('{n}', () => digits(years));
     part('from').textContent = from ? card.dataset.from.replace('{x}', () => from) : '';
     card.className = `card cloth c-${f.cloth.value}`;
-    ['names', 'years', 'from'].forEach((n) => fit(part(n)));
-    give.href = `get-involved.html${names ? `?honour=${encodeURIComponent(names)}` : ''}#donate`;
-    note.textContent = '';
+    fitAll();
+    give.href = `get-involved.html${names && !example ? `?honour=${encodeURIComponent(names)}` : ''}#donate`;
+    note.textContent = example ? note.dataset.example : canSave ? '' : note.dataset.shot;
     if (!e) return;
     clearTimeout(timer);
     timer = setTimeout(() => window.Kantha?.refresh(card, e.target.name === 'cloth' ? 900 : 0), 180);
@@ -59,7 +87,7 @@ window.startCard = async () => {
   form.addEventListener('input', update);
   form.addEventListener('submit', (e) => e.preventDefault());
   update();
-  document.fonts.ready.then(() => ['names', 'years', 'from'].forEach((n) => fit(part(n))));
+  document.fonts.ready.then(fitAll);
 
   async function picture() {
     const size = 1600, out = Object.assign(document.createElement('canvas'), { width: size, height: size });
@@ -82,11 +110,10 @@ window.startCard = async () => {
 
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     card.querySelectorAll('p').forEach((p) => {
-      if (!p.textContent.trim()) return;
-      const s = getComputedStyle(p), b = p.getBoundingClientRect();
+      const s = getComputedStyle(p);
       ctx.fillStyle = s.color;
       ctx.font = `${s.fontWeight} ${parseFloat(s.fontSize) * k}px ${s.fontFamily}`;
-      ctx.fillText(p.textContent, size / 2, (b.top + b.height / 2 - box.top) * k);
+      lines(p).forEach((l) => ctx.fillText(l.text, ((l.left + l.right) / 2 - box.left) * k, (l.mid - box.top) * k));
     });
     return new Promise((done) => out.toBlob(done, 'image/png'));
   }
@@ -98,6 +125,9 @@ window.startCard = async () => {
     setTimeout(() => URL.revokeObjectURL(a.href), 10000);
   };
   save.addEventListener('click', async () => {
+    const noNames = !f.names.value.trim(), noYears = readYears() === null;
+    flag(f.names, noNames); flag(f.years, noYears);
+    if (noNames || noYears) return (noNames ? f.names : f.years).focus();
     save.disabled = true;
     try { await put(await picture(), 'anniversary-card.png'); note.textContent = note.dataset.saved; }
     catch { note.textContent = note.dataset.failed; }
@@ -106,6 +136,7 @@ window.startCard = async () => {
   if (document.documentElement.dataset.hosted) {
     const downloads = await window.claude?.use?.('downloads').catch(() => null);
     if (!downloads) return;
+    canSave = true;
     put = (data, filename) => downloads.save({ filename, data });
   }
   save.hidden = false;

@@ -25,21 +25,22 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/alata.woff2">
 <link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"NGO","name":"Mustafa Family Foundation","alternateName":"মোস্তফা ফ্যামিলি ফাউন্ডেশন","url":"https://mustafafamilyfoundation.com","logo":"https://mustafafamilyfoundation.com/images/logo.png","foundingDate":"2023-09-22","founder":{"@type":"Person","name":"Montasir Mustafa"},"email":"mustafafamilyfoundation@gmail.com","telephone":"+8801701256639","address":{"@type":"PostalAddress","addressLocality":"Chattogram","addressCountry":"BD"}}</script>
 </head>
-<body data-email="mustafafamilyfoundation@gmail.com" data-endpoint="">
+<body data-email="mustafafamilyfoundation@gmail.com" data-phone="+8801701256639" data-endpoint="">
 <a class="skip" href="#main">Skip to content</a>
 <header class="head"><div class="wrap">
   <a class="brand" href="index.html"><svg class="mark" viewBox="0 0 775 669" aria-hidden="true"><path d="M0 669L138 0H149L334 358L387 483L444 355L622 0H632L775 669H676L588 263L553 355L390 669H384L224 355L181 263L101 669Z"/></svg><span>Mustafa Family<br>Foundation</span></a>
+  <a class="lang" lang="bn" hreflang="bn" href="bn/get-involved.html">বাংলা</a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav class="nav" id="nav" aria-label="Main">
     <a href="about.html">About</a>
     <a href="programs.html">Programs</a>
     <a href="get-involved.html" aria-current="page">Get involved</a>
-    <a href="gift.html">Gift card</a>
+    <a href="gift.html">Anniversary card</a>
     <a href="partnerships.html">Partnerships</a>
     <a href="contact.html">Contact</a>
-    <a class="lang" lang="bn" hreflang="bn" href="bn/get-involved.html">বাংলা</a>
     <a class="btn gold" href="get-involved.html#donate">Donate</a>
   </nav>
 </div></header>
@@ -49,24 +50,39 @@
     <div class="wrap bkash" style="padding-block:clamp(3rem,7vw,6rem)">
       <div class="stack" data-flat="16"><h1>Donate by bKash</h1><span class="number">01701256639</span></div>
       <button class="btn" type="button" data-copy="01701256639" data-flat="8">Copy number</button>
-      <p class="lead measure" data-flat="12">All of it goes to the programs. The founding family pays the running costs.</p>
     </div>
   </div>
   <div class="wrap split band">
-    <div class="stack"><h2>Tell us it’s on the way</h2>
+    <div class="stack"><h2>How to send it</h2><ol class="steps">
+  <li>In the bKash app enter <strong>01701256639</strong>.</li>
+  
+  <li>Enter the amount and confirm. Never share your PIN or a one-time code with anyone, including us.</li>
+  <li>Keep the transaction ID and tell us which program it is for.</li>
+</ol></div>
+    <div class="stack"><h2>Who you are giving to</h2>
+      <div class="vouch">
+  <img src="images/founder-face.webp" width="320" height="320" alt="">
+  <div><p><strong>Montasir Mustafa</strong><br>Founder and Managing Director</p>
+  <p>This is also our phone number. If you would like to check before you give, <a href="tel:+8801701256639">call 01701256639</a> and ask.</p></div>
+</div>
+      <p>All of your donation goes to the programs, because the founding family pays the running costs. We keep photographs, receipts and recipient records for every distribution and scholarship payment.</p>
+      </div>
+  </div>
+  <div class="wrap split" style="padding-bottom:var(--band)">
+    <div class="stack"><h2>After you send it</h2>
       <p class="measure">After you send your donation, let us know which program it is for and give us the transaction ID so we can match it.</p>
       <h3 style="margin-top:2.5rem">Bank transfer, or giving from abroad</h3>
       <p class="measure">Email <a href="mailto:mustafafamilyfoundation@gmail.com?subject=Bank%20transfer">mustafafamilyfoundation@gmail.com</a> and we will send you the account details. We can’t take cards online yet.</p>
     </div>
     <form class="form" id="donation-form" data-form data-subject="Donation sent" action="mailto:mustafafamilyfoundation@gmail.com" method="post" enctype="text/plain" novalidate>
       <div class="field"><label for="d-program">What is it for?</label><select id="d-program" name="program" data-label="What is it for?" required aria-describedby="d-program-err"><option value="any">Wherever it is needed most</option><option value="education">School support and scholarships</option><option value="food">Food assistance</option><option value="winter">Winter clothing and blankets</option><option value="healthcare">Medical bills and medicine</option><option value="humanitarian">Emergency relief</option></select><span class="err" id="d-program-err" data-msg=""></span></div>
-      <div class="field half"><label for="d-amount">Amount (BDT)</label><input type="text" id="d-amount" name="amount" data-label="Amount (BDT)" required inputmode="decimal" aria-describedby="d-amount-err"><span class="err" id="d-amount-err" data-msg="Enter the amount you sent."></span></div>
+      <div class="field half"><label for="d-amount">Amount (BDT)</label><input type="text" id="d-amount" name="amount" data-label="Amount (BDT)" required inputmode="numeric" data-kind="amount" aria-describedby="d-amount-err"><span class="err" id="d-amount-err" data-msg="Enter the amount in numbers, like 500."></span></div>
       <div class="field half"><label for="d-trx">bKash transaction ID</label><input type="text" id="d-trx" name="transaction_id" data-label="bKash transaction ID" required aria-describedby="d-trx-err"><span class="err" id="d-trx-err" data-msg="Enter the transaction ID from your bKash message."></span></div>
       <div class="field"><label for="d-name">Your name <small>(optional)</small></label><p class="hint" id="d-name-hint">Leave this blank to give anonymously.</p><input type="text" id="d-name" name="name" data-label="Your name" autocomplete="name" aria-describedby="d-name-hint d-name-err"><span class="err" id="d-name-err" data-msg=""></span></div>
       <div class="field"><label for="d-honour">In honour of <small>(optional)</small></label><input type="text" id="d-honour" name="honour" data-label="In honour of" aria-describedby="d-honour-err"><span class="err" id="d-honour-err" data-msg=""></span></div>
       
-<div><button class="btn" type="submit">Tell us about your donation</button></div>
-<p class="hint">This opens your email app with the message written for you. Nothing is sent until you send it there.</p>
+<div><button class="btn" type="submit">Continue</button></div>
+<p class="hint">Next, choose text message or email to send it.</p>
 <div class="result" tabindex="-1" role="status" hidden></div>
     </form>
   </div>
@@ -78,24 +94,23 @@
     <div><h3>Give for an anniversary</h3><p>Donate in someone’s honour and make them a stitched card.</p><a href="gift.html">Make a card</a></div>
     <div><h3>Volunteer</h3><p>Help hand out winter clothing and food, or join a community survey.</p><a href="contact.html?subject=Volunteer">Offer your time</a></div>
     <div><h3>Partner with us</h3><p>NGOs, social enterprises and community groups can apply for funding or a joint project.</p><a href="partnerships.html">Send a proposal</a></div>
-    <div><h3>Tell us who needs help</h3><p>If you know a person or community in need, put us in touch.</p><a href="contact.html?subject=Need-Help">Write to us</a></div>
   </div>
 </div></section>
 <section class="band"><div class="wrap split">
   <h2>Questions people ask</h2>
-  <div><details><summary>How is my donation used?</summary><p>All of it is spent on the programs: textbooks, food, blankets and medical bills. The founding family pays the administrative costs personally.</p></details><details><summary>How do you keep track of it?</summary><p>We keep photographs, receipts and recipient records for every distribution and scholarship payment.</p></details><details><summary>Can I donate from outside Bangladesh?</summary><p>Yes. Email us and we will send you the details for an international transfer.</p></details><details><summary>When do you need volunteers?</summary><p>We call for volunteers ahead of seasonal drives such as blanket distributions and flood relief. Write to us at any time and we will add you to the list.</p></details><details><summary>Who can ask for funding?</summary><p>Registered NGOs, social enterprises, community groups and individuals whose project fits one of our programs.</p></details></div>
+  <div><details><summary>How is my donation used?</summary><p>All of it is spent on the programs: textbooks, food, blankets and medical bills. The founding family pays the administrative costs personally.</p></details><details><summary>Can I donate from outside Bangladesh?</summary><p>Yes. Email us and we will send you the details for an international transfer.</p></details><details><summary>When do you need volunteers?</summary><p>We call for volunteers ahead of seasonal drives such as blanket distributions and flood relief. You can write to us at any time.</p></details><details><summary>Who can ask for funding?</summary><p>Registered NGOs, social enterprises, community groups and individuals whose project fits one of our programs.</p></details></div>
 </div></section>
 </main>
 <footer class="foot"><div class="wrap">
   <div class="foot-grid">
     <div><a class="brand" href="index.html"><svg class="mark" viewBox="0 0 775 669" aria-hidden="true"><path d="M0 669L138 0H149L334 358L387 483L444 355L622 0H632L775 669H676L588 263L553 355L390 669H384L224 355L181 263L101 669Z"/></svg><span>Mustafa Family<br>Foundation</span></a><p class="measure">Started on 22 September 2023 in honour of Didarul Mustafa and Rokshan Ara Begum.</p></div>
-    <div><h2>Foundation</h2><ul><li><a href="about.html">About</a></li><li><a href="programs.html">Programs</a></li><li><a href="get-involved.html">Get involved</a></li><li><a href="gift.html">Gift card</a></li><li><a href="partnerships.html">Partnerships</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div><h2>Foundation</h2><ul><li><a href="about.html">About</a></li><li><a href="programs.html">Programs</a></li><li><a href="get-involved.html">Get involved</a></li><li><a href="gift.html">Anniversary card</a></li><li><a href="partnerships.html">Partnerships</a></li><li><a href="contact.html">Contact</a></li></ul></div>
     <div><h2>Programs</h2><ul><li><a href="programs.html#education">Education</a></li><li><a href="programs.html#food-assistance">Food</a></li><li><a href="programs.html#winter-support">Winter</a></li><li><a href="programs.html#healthcare">Healthcare</a></li><li><a href="programs.html#humanitarian">Emergencies</a></li><li><a href="programs.html#community">Community</a></li></ul></div>
     <div><h2>Contact</h2><ul><li><a href="mailto:mustafafamilyfoundation@gmail.com">mustafafamilyfoundation@gmail.com</a></li><li><a href="tel:+8801701256639">01701256639</a></li><li>Chattogram, Bangladesh</li></ul></div>
   </div>
   <p class="foot-end">© 2026 Mustafa Family Foundation</p>
 </div></footer>
-<script type="application/json" id="ui-text">{"menu":"Menu","close":"Close","copied":"Copied","copyFailed":"Couldn’t copy","copyMessage":"Copy message","yourMessage":"Your message","sending":"Sending","sent":"Sent. Thank you, we have your message.","sendFailed":"That didn’t send. Copy your message and email it to mustafafamilyfoundation@gmail.com.","emailOpened":"Send the message from your email app to finish. If no app opened, copy the message and email it to mustafafamilyfoundation@gmail.com.","pasteIt":"Your message is long, so we copied it for you. Paste it into the email.","copyIt":"Your message is long. Copy it below and paste it into the email."}</script>
+<script type="application/json" id="ui-text">{"menu":"Menu","close":"Close","copied":"Copied","copyFailed":"Couldn’t copy","copyMessage":"Copy message","yourMessage":"Your message","sending":"Sending","sent":"Sent. Thank you, we have your message.","sendFailed":"That didn’t send. Copy your message and email it to mustafafamilyfoundation@gmail.com.","ready":"Your message is ready but not sent yet. How would you like to send it?","bySms":"Text message","byEmail":"Email","noApp":"Nothing opened? Copy the message and send it to 01701256639 or mustafafamilyfoundation@gmail.com.","selected":"Number selected","pasteIt":"Your message is long, so we copied it for you. Paste it into the email."}</script>
 <script src="js/main.js" defer></script>
 <script src="js/kantha.js" defer></script>
 </body>

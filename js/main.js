@@ -37,7 +37,17 @@ window.startPage = (query) => {
 
   /* Copy buttons */
   async function copy(value) {
-    try { await navigator.clipboard.writeText(value); return true; } catch { return false; }
+    try { await navigator.clipboard.writeText(value); return true; } catch { /* try the older way */ }
+    const was = document.activeElement;
+    const box = Object.assign(document.createElement('textarea'), { value, readOnly: true });
+    box.style.cssText = 'position:fixed;top:0;opacity:0';
+    document.body.append(box);
+    box.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch { /* reported by the caller */ }
+    box.remove();
+    was?.focus?.({ preventScroll: true });
+    return ok;
   }
   const say = (btn, ok) => {
     btn.dataset.label ??= btn.textContent;
@@ -45,12 +55,18 @@ window.startPage = (query) => {
     clearTimeout(btn.timer);
     btn.timer = setTimeout(() => (btn.textContent = btn.dataset.label), 2500);
   };
-  $$('[data-copy]').forEach((b) => b.addEventListener('click', async () => say(b, await copy(b.dataset.copy))));
+  $$('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+    const ok = await copy(b.dataset.copy);
+    say(b, ok);
+    const number = b.parentElement.querySelector('.number');
+    if (!ok && number) { getSelection().selectAllChildren(number); b.textContent = text.selected; }
+  }));
 
   /* Forms */
   const valid = (f) => {
     const v = f.type === 'checkbox' ? f.checked : f.value.trim();
     if (f.required && !v) return false;
+    if (v && f.dataset.kind === 'amount') return /^[\d০-৯][\d০-৯,.\s]*$/.test(v);
     if (v && f.type === 'email') return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
     return true;
   };
@@ -96,6 +112,15 @@ window.startPage = (query) => {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const wrong = fields.filter((f) => !mark(f));
+      // Either of these two will do, but one is needed.
+      const either = (form.dataset.either || '').split(' ').filter(Boolean).map((id) => $(`#${id}`));
+      if (either.length && either.every((f) => !f.value.trim())) {
+        const err = $(`#${either[0].id}-err`);
+        either[0].setAttribute('aria-invalid', 'true');
+        err.textContent = err.dataset.msg;
+        wrong.push(either[0]);
+        wrong.sort((a, b) => fields.indexOf(a) - fields.indexOf(b));
+      }
       if (wrong.length) return wrong[0].focus();
 
       const body = fields
@@ -127,31 +152,36 @@ window.startPage = (query) => {
           button.disabled = false; button.textContent = label;
         }
       } else {
-        show(`<p>${text.emailOpened}</p>`);
+        show(`<p><strong>${text.ready}</strong></p>`);
       }
 
-      // The full message stays on the page, so nothing is lost if no email app opens.
+      // The message stays on the page, so it can be copied if no app opens.
       const area = Object.assign(document.createElement('textarea'), { readOnly: true, value: body });
       area.setAttribute('aria-label', text.yourMessage);
-      const btn = Object.assign(document.createElement('button'), { type: 'button', className: 'btn', textContent: text.copyMessage });
-      btn.addEventListener('click', async () => {
-        const ok = await copy(body);
+      const row = Object.assign(document.createElement('div'), { className: 'actions' });
+      const add = (tag, props, onClick) => {
+        const el = Object.assign(document.createElement(tag), { className: 'btn', ...props });
+        el.addEventListener('click', onClick);
+        row.append(el);
+      };
+      const tip = Object.assign(document.createElement('p'), { className: 'hint' });
+      if (!endpoint) {
+        const { phone } = document.body.dataset;
+        if (body.length < 700) add('a', { href: `sms:${phone}?body=${encodeURIComponent(body)}`, textContent: text.bySms }, () => { tip.textContent = text.noApp; });
+        const link = (b) => `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(b)}`;
+        // Desktop systems cut off long links, so there a long message is copied for pasting.
+        const long = link(body).length > (matchMedia('(pointer: coarse)').matches ? 12000 : 1900);
+        add('a', { href: link(long ? '' : body), textContent: text.byEmail }, () => {
+          tip.textContent = text.noApp;
+          if (long) copy(body).then((ok) => { if (ok) tip.textContent = text.pasteIt; });
+        });
+      }
+      add('button', { type: 'button', textContent: text.copyMessage }, async (ev) => {
+        const btn = ev.currentTarget, ok = await copy(body);
         if (!ok) area.select();
         say(btn, ok);
       });
-      box.append(area, btn);
-
-      if (!endpoint) {
-        const link = (b) => `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(b)}`;
-        // Many email apps cut off long links, so a long message is copied for pasting instead.
-        const long = link(body).length > 1900;
-        if (long) {
-          const p = document.createElement('p');
-          p.textContent = (await copy(body)) ? text.pasteIt : text.copyIt;
-          box.prepend(p);
-        }
-        Object.assign(document.createElement('a'), { href: link(long ? '' : body) }).click();
-      }
+      box.append(area, row, tip);
     });
   });
 };

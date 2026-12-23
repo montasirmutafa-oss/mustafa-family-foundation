@@ -15,6 +15,7 @@ node build.mjs
 | To change | Edit |
 | --- | --- |
 | Email, phone, bKash number, social links, form delivery | `src/config.mjs` |
+| bKash account name, registration number (shown once filled in) | `src/config.mjs` |
 | Any wording, in either language | `src/pages.mjs`, where each line is `t('English', 'বাংলা')` |
 | Header, footer, page metadata | `build.mjs` |
 | Motifs | `src/motifs.mjs` |
@@ -28,7 +29,7 @@ The build stops and explains if a link is broken, a translation is missing or pl
 
 ## Receiving form messages
 
-As supplied, the three forms (contact, donation notice, partnership) open the visitor's email app with the message already written. To have messages delivered directly:
+As supplied, the three forms (contact, donation notice, partnership) write the message out, then let the visitor send it by text message or email, or copy it. To have messages delivered directly:
 
 1. Create a form at [Formspree](https://formspree.io), or any service that accepts JSON.
 2. Paste its URL into `formEndpoint` in `src/config.mjs`.
@@ -48,6 +49,6 @@ On Windows, `serve.ps1` does the same on port 8085.
 
 The pattern is drawn from *nakshi kantha*, the quilts Bengali families sew from old saris. `js/kantha.js` sews it in the browser: rows of running stitch echo outward from each motif and text block, as they do in a real kantha. The lotus has 23 petals, for the 23rd anniversary the foundation was started to honour. It is not animated for visitors who ask for reduced motion.
 
-`images/founder.webp` is `founder.png` with its orange backdrop changed to the brand gold. `images/share-*.jpg` are the previews shown when a link is shared.
+`images/founder.webp` (and the cropped `founder-face.webp`) is `founder.png` with its orange backdrop changed to the brand gold. `images/share-*.jpg` are the previews shown when a link is shared.
 
 Fonts are Alata and Anek Bangla, both under the SIL Open Font License (see `fonts/`).

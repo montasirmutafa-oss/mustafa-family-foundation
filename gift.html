@@ -25,21 +25,22 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/alata.woff2">
 <link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"NGO","name":"Mustafa Family Foundation","alternateName":"মোস্তফা ফ্যামিলি ফাউন্ডেশন","url":"https://mustafafamilyfoundation.com","logo":"https://mustafafamilyfoundation.com/images/logo.png","foundingDate":"2023-09-22","founder":{"@type":"Person","name":"Montasir Mustafa"},"email":"mustafafamilyfoundation@gmail.com","telephone":"+8801701256639","address":{"@type":"PostalAddress","addressLocality":"Chattogram","addressCountry":"BD"}}</script>
 </head>
-<body data-email="mustafafamilyfoundation@gmail.com" data-endpoint="">
+<body data-email="mustafafamilyfoundation@gmail.com" data-phone="+8801701256639" data-endpoint="">
 <a class="skip" href="#main">Skip to content</a>
 <header class="head"><div class="wrap">
   <a class="brand" href="index.html"><svg class="mark" viewBox="0 0 775 669" aria-hidden="true"><path d="M0 669L138 0H149L334 358L387 483L444 355L622 0H632L775 669H676L588 263L553 355L390 669H384L224 355L181 263L101 669Z"/></svg><span>Mustafa Family<br>Foundation</span></a>
+  <a class="lang" lang="bn" hreflang="bn" href="bn/gift.html">বাংলা</a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav class="nav" id="nav" aria-label="Main">
     <a href="about.html">About</a>
     <a href="programs.html">Programs</a>
     <a href="get-involved.html">Get involved</a>
-    <a href="gift.html" aria-current="page">Gift card</a>
+    <a href="gift.html" aria-current="page">Anniversary card</a>
     <a href="partnerships.html">Partnerships</a>
     <a href="contact.html">Contact</a>
-    <a class="lang" lang="bn" hreflang="bn" href="bn/gift.html">বাংলা</a>
     <a class="btn gold" href="get-involved.html#donate">Donate</a>
   </nav>
 </div></header>
@@ -48,8 +49,8 @@
     <h1>Do what our family did</h1>
     <p class="lead" style="margin-block:1.1rem 2rem">This foundation was an anniversary gift. Mark someone’s day with a donation, and stitch them a card with one red petal for every year.</p>
     <form class="form" id="card-form">
-      <div class="field"><label for="card-names">Who is it for?</label><input type="text" id="card-names" name="names" data-label="Who is it for?" required aria-describedby="card-names-err"><span class="err" id="card-names-err" data-msg=""></span></div>
-      <div class="field half"><label for="card-years">Years together</label><input type="number" id="card-years" name="years" data-label="Years together" required inputmode="numeric" aria-describedby="card-years-err"><span class="err" id="card-years-err" data-msg=""></span></div>
+      <div class="field"><label for="card-names">Who is it for?</label><input type="text" id="card-names" name="names" data-label="Who is it for?" required aria-describedby="card-names-err"><span class="err" id="card-names-err" data-msg="Add their names first."></span></div>
+      <div class="field half"><label for="card-years">Years together</label><input type="text" id="card-years" name="years" data-label="Years together" required inputmode="numeric" aria-describedby="card-years-err"><span class="err" id="card-years-err" data-msg="Enter a number from 1 to 100."></span></div>
       <div class="field half"><label for="card-from">From <small>(optional)</small></label><input type="text" id="card-from" name="from" data-label="From" aria-describedby="card-from-err"><span class="err" id="card-from-err" data-msg=""></span></div>
       <fieldset><legend>Cloth</legend><div class="swatches"><label class="c-forest"><input type="radio" name="cloth" value="forest" checked><span>Green</span></label><label class="c-blue"><input type="radio" name="cloth" value="blue"><span>Blue</span></label><label class="c-gold"><input type="radio" name="cloth" value="gold"><span>Gold</span></label><label class="c-leaf"><input type="radio" name="cloth" value="leaf"><span>Pale green</span></label></div></fieldset>
     </form>
@@ -61,20 +62,21 @@
       <p class="card-sign" data-flat="4">Mustafa Family Foundation</p>
     </div>
     <div class="actions" style="margin-top:1.5rem"><a class="btn gold" id="card-give" href="get-involved.html#donate">Donate in their honour</a><button class="btn" type="button" id="card-save" hidden>Save the card</button></div>
-    <p class="hint" id="card-note" role="status" style="margin-top:1rem" data-saved="Card saved." data-failed="The card wasn’t saved. Take a screenshot instead."></p>
+    <noscript><p>Turn on JavaScript to make a card.</p></noscript>
+    <p class="hint" id="card-note" role="status" style="margin-top:1rem" data-example="This one marks the anniversary that began the foundation. Add names and years to make yours." data-shot="To keep the card, take a screenshot." data-saved="Card saved." data-failed="The card wasn’t saved. Take a screenshot instead."></p>
   </div>
 </div></section>
 </main>
 <footer class="foot"><div class="wrap">
   <div class="foot-grid">
     <div><a class="brand" href="index.html"><svg class="mark" viewBox="0 0 775 669" aria-hidden="true"><path d="M0 669L138 0H149L334 358L387 483L444 355L622 0H632L775 669H676L588 263L553 355L390 669H384L224 355L181 263L101 669Z"/></svg><span>Mustafa Family<br>Foundation</span></a><p class="measure">Started on 22 September 2023 in honour of Didarul Mustafa and Rokshan Ara Begum.</p></div>
-    <div><h2>Foundation</h2><ul><li><a href="about.html">About</a></li><li><a href="programs.html">Programs</a></li><li><a href="get-involved.html">Get involved</a></li><li><a href="gift.html">Gift card</a></li><li><a href="partnerships.html">Partnerships</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div><h2>Foundation</h2><ul><li><a href="about.html">About</a></li><li><a href="programs.html">Programs</a></li><li><a href="get-involved.html">Get involved</a></li><li><a href="gift.html">Anniversary card</a></li><li><a href="partnerships.html">Partnerships</a></li><li><a href="contact.html">Contact</a></li></ul></div>
     <div><h2>Programs</h2><ul><li><a href="programs.html#education">Education</a></li><li><a href="programs.html#food-assistance">Food</a></li><li><a href="programs.html#winter-support">Winter</a></li><li><a href="programs.html#healthcare">Healthcare</a></li><li><a href="programs.html#humanitarian">Emergencies</a></li><li><a href="programs.html#community">Community</a></li></ul></div>
     <div><h2>Contact</h2><ul><li><a href="mailto:mustafafamilyfoundation@gmail.com">mustafafamilyfoundation@gmail.com</a></li><li><a href="tel:+8801701256639">01701256639</a></li><li>Chattogram, Bangladesh</li></ul></div>
   </div>
   <p class="foot-end">© 2026 Mustafa Family Foundation</p>
 </div></footer>
-<script type="application/json" id="ui-text">{"menu":"Menu","close":"Close","copied":"Copied","copyFailed":"Couldn’t copy","copyMessage":"Copy message","yourMessage":"Your message","sending":"Sending","sent":"Sent. Thank you, we have your message.","sendFailed":"That didn’t send. Copy your message and email it to mustafafamilyfoundation@gmail.com.","emailOpened":"Send the message from your email app to finish. If no app opened, copy the message and email it to mustafafamilyfoundation@gmail.com.","pasteIt":"Your message is long, so we copied it for you. Paste it into the email.","copyIt":"Your message is long. Copy it below and paste it into the email."}</script>
+<script type="application/json" id="ui-text">{"menu":"Menu","close":"Close","copied":"Copied","copyFailed":"Couldn’t copy","copyMessage":"Copy message","yourMessage":"Your message","sending":"Sending","sent":"Sent. Thank you, we have your message.","sendFailed":"That didn’t send. Copy your message and email it to mustafafamilyfoundation@gmail.com.","ready":"Your message is ready but not sent yet. How would you like to send it?","bySms":"Text message","byEmail":"Email","noApp":"Nothing opened? Copy the message and send it to 01701256639 or mustafafamilyfoundation@gmail.com.","selected":"Number selected","pasteIt":"Your message is long, so we copied it for you. Paste it into the email."}</script>
 <script src="js/main.js" defer></script>
 <script src="js/kantha.js" defer></script>
 <script src="js/card.js" defer></script>
