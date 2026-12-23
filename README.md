@@ -1,6 +1,6 @@
 # Mustafa Family Foundation website
 
-The site for [mustafafamilyfoundation.com](https://mustafafamilyfoundation.com), in English and Bangla (`bn/`).
+The site at [montasirmutafa-oss.github.io/mustafa-family-foundation](https://montasirmutafa-oss.github.io/mustafa-family-foundation/), in English and Bangla (`bn/`). To move it to another address, change `url` in `src/config.mjs` and rebuild.
 
 It is plain HTML, CSS and JavaScript. The finished pages are committed, so any static host (Netlify, Vercel, Cloudflare Pages, GitHub Pages) can serve this folder with no build command.
 

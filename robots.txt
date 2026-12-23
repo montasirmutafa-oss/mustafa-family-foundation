@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mustafafamilyfoundation.com/sitemap.xml
+Sitemap: https://montasirmutafa-oss.github.io/mustafa-family-foundation/sitemap.xml

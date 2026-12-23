@@ -1,6 +1,6 @@
 // Site-wide details. Change them here, then run: node build.mjs
 export default {
-  url: 'https://mustafafamilyfoundation.com',
+  url: 'https://montasirmutafa-oss.github.io/mustafa-family-foundation',
   email: 'mustafafamilyfoundation@gmail.com',
   phone: '01701256639',
   phoneIntl: '+8801701256639',
