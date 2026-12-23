@@ -163,7 +163,7 @@ for (const [file, html] of Object.entries(out)) {
   if (/\[[A-Z][A-Z ]+\]|to be added|coming soon|undefined/i.test(html.replace(/<script[\s\S]*?<\/script>/g, ''))) problems.push(`${file}: placeholder text`);
   for (const [, ref] of html.matchAll(/(?:href|src)="([^"]*)"/g)) {
     if (/^(https?:|mailto:|tel:)/.test(ref)) continue;
-    const url = new URL(ref, `http://x/${file}`);
+    const url = new URL(base && ref.startsWith(`${base}/`) ? ref.slice(base.length) : ref, `http://x/${file}`);
     const path = decodeURI(url.pathname).slice(1).replace(/(^|\/)$/, '$1index.html');
     if (!out[path] && !existsSync(path)) problems.push(`${file}: missing ${ref}`);
     else if (url.hash && !(out[path] || '').includes(`id="${url.hash.slice(1)}"`)) problems.push(`${file}: no target for ${ref}`);
