@@ -140,9 +140,11 @@ for (const file of files) {
   out[file] = render(file, 'en');
   out[`bn/${file}`] = render(file, 'bn');
 }
+// The 404 page can appear at any depth, so its links start from the site's own folder.
+const base = new URL(c.url).pathname.replace(/\/$/, '');
 out['404.html'] = `<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found | Mustafa Family Foundation</title><meta name="robots" content="noindex"><link rel="icon" href="/assets/favicon.svg"><link rel="stylesheet" href="/css/style.css"></head>
-<body><main class="wrap band stack"><a class="brand" href="/">${mark()}<span>Mustafa Family<br>Foundation</span></a><h1>We can’t find that page</h1><p class="lead">It may have moved. Try the <a href="/">home page</a> or <a href="/contact.html">contact us</a>.</p><p class="lead" lang="bn">পাতাটি খুঁজে পাওয়া যায়নি। <a href="/bn/">মূল পাতায় ফিরে যান</a>।</p></main></body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found | Mustafa Family Foundation</title><meta name="robots" content="noindex"><link rel="icon" href="${base}/assets/favicon.svg"><link rel="stylesheet" href="${base}/css/style.css"></head>
+<body><main class="wrap band stack"><a class="brand" href="${base}/">${mark()}<span>Mustafa Family<br>Foundation</span></a><h1>We can’t find that page</h1><p class="lead">It may have moved. Try the <a href="${base}/">home page</a> or <a href="${base}/contact.html">contact us</a>.</p><p class="lead" lang="bn">পাতাটি খুঁজে পাওয়া যায়নি। <a href="${base}/bn/">মূল পাতায় ফিরে যান</a>।</p></main></body></html>
 `;
 out['assets/favicon.svg'] = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#112A12"/><path transform="translate(82 106) scale(.449)" fill="#EEBA2B" d="${M_PATH}"/></svg>\n`;
 out['robots.txt'] = `User-agent: *\nAllow: /\n\nSitemap: ${c.url}/sitemap.xml\n`;
