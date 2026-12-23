@@ -1,10 +1,10 @@
 /* Menu, copy buttons and forms. Page text comes from data attributes so that
    the same script serves the English and Bangla pages. */
-(() => {
+window.startPage = (query) => {
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const text = JSON.parse($('#ui-text').textContent);
-  const params = new URLSearchParams(location.search);
+  const params = new URLSearchParams(query);
 
   /* Menu on small screens */
   const menu = $('.menu'), nav = $('.nav');
@@ -15,7 +15,7 @@
   };
   menu.addEventListener('click', () => toggle(!nav.classList.contains('open')));
   nav.addEventListener('click', (e) => e.target.closest('a') && toggle(false));
-  document.addEventListener('keydown', (e) => {
+  $('.head').addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && nav.classList.contains('open')) { toggle(false); menu.focus(); }
   });
 
@@ -70,14 +70,14 @@
     params.forEach((value, name) => {
       const f = form.elements[name];
       if (f?.tagName === 'SELECT' && [...f.options].some((o) => o.value === value)) f.value = value;
+      if (f?.tagName === 'INPUT' && name === 'honour') f.value = value.slice(0, 80);
     });
 
     // Keep a long application if the page is reloaded. Cleared when the tab closes.
-    const keep = 'keep' in form.dataset;
-    if (keep) {
+    {
       try {
         const saved = JSON.parse(sessionStorage.getItem(saveKey) || '{}');
-        fields.forEach((f) => { if (f.type !== 'checkbox' && saved[f.name]) f.value = saved[f.name]; });
+        fields.forEach((f) => { if (f.type !== 'checkbox' && saved[f.name] && !params.has(f.name)) f.value = saved[f.name]; });
       } catch { /* storage can be blocked; the form still works */ }
       form.addEventListener('input', () => {
         try { sessionStorage.setItem(saveKey, JSON.stringify(Object.fromEntries(new FormData(form)))); } catch { /* as above */ }
@@ -150,8 +150,9 @@
           p.textContent = (await copy(body)) ? text.pasteIt : text.copyIt;
           box.prepend(p);
         }
-        location.href = link(long ? '' : body);
+        Object.assign(document.createElement('a'), { href: link(long ? '' : body) }).click();
       }
     });
   });
-})();
+};
+if (!document.documentElement.dataset.hosted) window.startPage(location.search);

@@ -217,28 +217,36 @@
     s.frame = requestAnimationFrame(step);
   }
 
-  const cloths = [...document.querySelectorAll('[data-cloth]')];
-  if (!cloths.length || !window.OffscreenCanvas || !CanvasRenderingContext2D.prototype.roundRect) return;
-
+  const supported = window.OffscreenCanvas && CanvasRenderingContext2D.prototype.roundRect;
   const sizes = new WeakMap();
-  const start = () => {
-    const near = new IntersectionObserver((es) => es.forEach((e) => {
+  let near, resize;
+
+  // Measure the cloth again after its contents change, then sew it.
+  function refresh(el, ms) {
+    if (!supported) return;
+    const old = state.get(el);
+    if (old) cancelAnimationFrame(old.frame);
+    state.delete(el);
+    sew(el, ms);
+  }
+
+  function begin(root) {
+    if (!supported) return;
+    near?.disconnect(); resize?.disconnect();
+    near = new IntersectionObserver((es) => es.forEach((e) => {
       if (!e.isIntersecting) return;
       near.unobserve(e.target);
       sew(e.target, e.target.dataset.cloth === 'intro' ? 2600 : 0);
       resize.observe(e.target);
     }), { rootMargin: '400px' });
-    const resize = new ResizeObserver((es) => es.forEach(({ target }) => {
+    resize = new ResizeObserver((es) => es.forEach(({ target }) => {
       const key = `${target.offsetWidth}x${target.offsetHeight}`;
       if (!sizes.has(target)) return sizes.set(target, key);
       if (sizes.get(target) === key) return;
       sizes.set(target, key);
-      const old = state.get(target);
-      if (old) cancelAnimationFrame(old.frame);
-      state.delete(target);
-      sew(target, 0);
+      refresh(target, 0);
     }));
-    cloths.forEach((c) => {
+    root.querySelectorAll('[data-cloth]').forEach((c) => {
       near.observe(c);
       // Pointing at or tabbing to a linked patch sews it again.
       if (c.matches('a')) {
@@ -246,7 +254,12 @@
         c.addEventListener('focus', () => c.matches(':focus-visible') && sew(c, 700));
       }
     });
+  }
+
+  window.Kantha = {
+    refresh,
+    // Text sets the shape of the quilting, so wait for the fonts, but not for long.
+    start: (root) => Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]).then(() => begin(root)),
   };
-  // Text sets the shape of the quilting, so wait for the fonts, but not for long.
-  Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]).then(start);
+  if (!document.documentElement.dataset.hosted) window.Kantha.start(document);
 })();

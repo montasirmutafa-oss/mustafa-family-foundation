@@ -144,6 +144,11 @@ export const pages = {
   </div>
 </section>
 
+<section class="gift cloth c-blue on-dark" data-cloth>${cloth}<div class="wrap">
+  <div class="stack" data-flat="16"><h2>${t('Celebrating an anniversary?', 'সামনে বিবাহবার্ষিকী?')}</h2><p class="lead">${t('Stitch a card with a petal for every year, and give in their honour.', 'প্রতি বছরের জন্য একটি পাপড়ি দিয়ে কার্ড বানান, আর তাঁদের সম্মানে দান করুন।')}</p><p><a class="btn gold" href="gift.html">${t('Make a card', 'কার্ড বানান')}</a></p></div>
+  ${motif('lotus')}
+</div></section>
+
 <section class="band"><div class="wrap ways" style="margin-top:0">
   <div><h2>${t('Volunteer', 'স্বেচ্ছাসেবক হোন')}</h2><p class="measure" style="margin-top:.8rem">${t('Help hand out winter clothing and food, or join a community survey.', 'শীতবস্ত্র ও খাবার বিতরণে হাত লাগান, কিংবা মাঠপর্যায়ের জরিপে অংশ নিন।')}</p><a href="contact.html?subject=Volunteer">${t('Offer your time', 'সময় দিতে চাই')}</a></div>
   <div><h2>${t('Work with us', 'একসঙ্গে কাজ করুন')}</h2><p class="measure" style="margin-top:.8rem">${t('NGOs, community groups and individuals can apply for funding or a joint project.', 'এনজিও, সামাজিক সংগঠন বা ব্যক্তি, সবাই তহবিল বা যৌথ প্রকল্পের জন্য আবেদন করতে পারেন।')}</p><a href="partnerships.html">${t('Send a proposal', 'প্রস্তাব পাঠান')}</a></div>
@@ -231,6 +236,7 @@ ${programs(t).map((p) => `<section class="program" id="${p.id}">
       ${field(t, { id: 'd-amount', name: 'amount', half: 1, mode: 'decimal', label: t('Amount (BDT)', 'পরিমাণ (টাকা)'), err: t('Enter the amount you sent.', 'কত টাকা পাঠিয়েছেন তা লিখুন।') })}
       ${field(t, { id: 'd-trx', name: 'transaction_id', half: 1, label: t('bKash transaction ID', 'বিকাশ লেনদেন নম্বর (TrxID)'), err: t('Enter the transaction ID from your bKash message.', 'বিকাশের মেসেজে থাকা লেনদেন নম্বরটি লিখুন।') })}
       ${field(t, { id: 'd-name', name: 'name', required: false, auto: 'name', label: t('Your name', 'আপনার নাম'), hint: t('Leave this blank to give anonymously.', 'নাম প্রকাশ না করতে চাইলে খালি রাখুন।') })}
+      ${field(t, { id: 'd-honour', name: 'honour', required: false, label: t('In honour of', 'কার সম্মানে') })}
       ${formEnd(t, c, t('Tell us about your donation', 'দানের কথা জানান'))}
     </form>
   </div>
@@ -239,6 +245,7 @@ ${programs(t).map((p) => `<section class="program" id="${p.id}">
   <h2>${t('Other ways to help', 'সহায়তার অন্যান্য উপায়')}</h2>
   <div class="ways">
     <div><h3>${t('Sponsor a student', 'একজন শিক্ষার্থীর দায়িত্ব নিন')}</h3><p>${t('Cover one student’s tuition, books and uniform for a year.', 'একজন শিক্ষার্থীর এক বছরের টিউশন ফি, বই ও পোশাকের খরচ দিন।')}</p><a href="contact.html?subject=Scholarship-Sponsorship">${t('Ask about sponsorship', 'বিস্তারিত জানতে চাই')}</a></div>
+    <div><h3>${t('Give for an anniversary', 'বিবাহবার্ষিকীতে দান')}</h3><p>${t('Donate in someone’s honour and make them a stitched card.', 'কারও সম্মানে দান করুন, সঙ্গে বানিয়ে দিন একটি নকশি কার্ড।')}</p><a href="gift.html">${t('Make a card', 'কার্ড বানান')}</a></div>
     <div><h3>${t('Volunteer', 'স্বেচ্ছাসেবক হোন')}</h3><p>${t('Help hand out winter clothing and food, or join a community survey.', 'শীতবস্ত্র ও খাবার বিতরণে হাত লাগান, কিংবা মাঠপর্যায়ের জরিপে অংশ নিন।')}</p><a href="contact.html?subject=Volunteer">${t('Offer your time', 'সময় দিতে চাই')}</a></div>
     <div><h3>${t('Partner with us', 'আমাদের সহযোগী হোন')}</h3><p>${t('NGOs, social enterprises and community groups can apply for funding or a joint project.', 'এনজিও, সামাজিক উদ্যোগ ও সংগঠন তহবিল বা যৌথ প্রকল্পের জন্য আবেদন করতে পারে।')}</p><a href="partnerships.html">${t('Send a proposal', 'প্রস্তাব পাঠান')}</a></div>
     <div><h3>${t('Tell us who needs help', 'কার সহায়তা দরকার, জানান')}</h3><p>${t('If you know a person or community in need, put us in touch.', 'আপনার চেনা কোনো মানুষ বা এলাকার সহায়তা প্রয়োজন হলে আমাদের সঙ্গে যোগাযোগ করিয়ে দিন।')}</p><a href="contact.html?subject=Need-Help">${t('Write to us', 'আমাদের লিখুন')}</a></div>
@@ -256,6 +263,32 @@ ${programs(t).map((p) => `<section class="program" id="${p.id}">
 </div></section>`,
   }),
 
+  'gift.html': (t, c) => ({
+    title: t('Make an anniversary card', 'বিবাহবার্ষিকীর কার্ড বানান'),
+    desc: t('Make a stitched anniversary card with one petal for every year, and mark the day with a donation.', 'প্রতি বছরের জন্য একটি পাপড়ি দিয়ে বিবাহবার্ষিকীর নকশি কার্ড বানান, আর দিনটি উদ্‌যাপন করুন দান দিয়ে।'),
+    body: `<section class="band maker"><div class="wrap split">
+  <div>
+    <h1>${t('Do what our family did', 'আমাদের পরিবারের মতোই করুন')}</h1>
+    <p class="lead" style="margin-block:1.1rem 2rem">${t('This foundation was an anniversary gift. Mark someone’s day with a donation, and stitch them a card with one red petal for every year.', 'এই ফাউন্ডেশন ছিল একটি বিবাহবার্ষিকীর উপহার। আপনিও কারও বিশেষ দিনে দান করুন, আর বানিয়ে দিন একটি নকশি কার্ড, যেখানে প্রতি বছরের জন্য একটি লাল পাপড়ি।')}</p>
+    <form class="form" id="card-form">
+      ${field(t, { id: 'card-names', name: 'names', label: t('Who is it for?', 'কাদের জন্য?') })}
+      ${field(t, { id: 'card-years', name: 'years', type: 'number', half: 1, mode: 'numeric', label: t('Years together', 'একসঙ্গে কত বছর') })}
+      ${field(t, { id: 'card-from', name: 'from', half: 1, required: false, label: t('From', 'কার পক্ষ থেকে') })}
+      <fieldset><legend>${t('Cloth', 'কাপড়ের রং')}</legend><div class="swatches">${[['forest', t('Green', 'সবুজ')], ['blue', t('Blue', 'নীল')], ['gold', t('Gold', 'সোনালি')], ['leaf', t('Pale green', 'হালকা সবুজ')]].map(([v, l], i) => `<label class="c-${v}"><input type="radio" name="cloth" value="${v}"${i ? '' : ' checked'}><span>${l}</span></label>`).join('')}</div></fieldset>
+    </form>
+  </div>
+  <div class="maker-out">
+    <div class="card cloth c-forest" data-cloth="intro" data-years="${t('{n} years together', 'একসঙ্গে {n} বছর')}" data-year="${t('One year together', 'একসঙ্গে এক বছর')}" data-from="${t('With love from {x}', 'ভালোবাসাসহ, {x}')}">${cloth}
+      <svg class="motif" viewBox="0 0 120 120" aria-hidden="true" data-seed></svg>
+      <div class="card-text" data-flat="10"><p class="card-names"></p><p class="card-years"></p><p class="card-from"></p></div>
+      <p class="card-sign" data-flat="4">${t('Mustafa Family Foundation', 'মোস্তফা ফ্যামিলি ফাউন্ডেশন')}</p>
+    </div>
+    <div class="actions" style="margin-top:1.5rem"><a class="btn gold" id="card-give" href="get-involved.html#donate">${t('Donate in their honour', 'তাঁদের সম্মানে দান করুন')}</a><button class="btn" type="button" id="card-save" hidden>${t('Save the card', 'কার্ডটি সেভ করুন')}</button></div>
+    <p class="hint" id="card-note" role="status" style="margin-top:1rem" data-saved="${t('Card saved.', 'কার্ড সেভ হয়েছে।')}" data-failed="${t('The card wasn’t saved. Take a screenshot instead.', 'কার্ডটি সেভ হয়নি। বদলে স্ক্রিনশট নিয়ে রাখুন।')}"></p>
+  </div>
+</div></section>`,
+  }),
+
   'partnerships.html': (t, c) => ({
     title: t('Partnerships and funding', 'অংশীদারত্ব ও তহবিল'),
     desc: t('Apply to the Mustafa Family Foundation for funding, supplies, volunteers or a joint project.', 'তহবিল, সামগ্রী, স্বেচ্ছাসেবক বা যৌথ প্রকল্পের জন্য মোস্তফা ফ্যামিলি ফাউন্ডেশনে আবেদন করুন।'),
@@ -264,7 +297,7 @@ ${programs(t).map((p) => `<section class="program" id="${p.id}">
   <div class="stack measure"><h2>${t('Before you apply', 'আবেদনের আগে')}</h2>
     <p>${t('Your project should fit one of our areas: education, food, healthcare, winter clothing, emergency relief or community development. You will need an outline of the work, who it will reach and what it will cost.', 'আপনার প্রকল্পটি আমাদের কোনো একটি ক্ষেত্রের সঙ্গে মিলতে হবে: শিক্ষা, খাদ্য, স্বাস্থ্য, শীতবস্ত্র, জরুরি ত্রাণ বা সামাজিক উন্নয়ন। কাজের রূপরেখা, কারা উপকৃত হবেন এবং কত খরচ হবে, এই তথ্যগুলো হাতে রাখুন।')}</p>
     <p>${t('What you type is kept in this tab until you close it.', 'আপনি যা লিখবেন, ট্যাবটি বন্ধ না করা পর্যন্ত তা এখানে থাকবে।')}</p></div>
-  <form class="form" id="partnership-form" data-form data-keep data-subject="${t('Partnership proposal', 'অংশীদারত্বের প্রস্তাব')}" action="mailto:${c.email}" method="post" enctype="text/plain" novalidate>
+  <form class="form" id="partnership-form" data-form data-subject="${t('Partnership proposal', 'অংশীদারত্বের প্রস্তাব')}" action="mailto:${c.email}" method="post" enctype="text/plain" novalidate>
     <fieldset><legend>${t('About you', 'আপনার সম্পর্কে')}</legend>
       ${field(t, { id: 'applicant-name', name: 'applicant_name', half: 1, auto: 'name', label: t('Full name', 'পুরো নাম'), err: t('Enter your full name.', 'আপনার পুরো নাম লিখুন।') })}
       ${field(t, { id: 'org-name', name: 'organization_name', half: 1, auto: 'organization', label: t('Organisation or initiative', 'সংগঠন বা উদ্যোগের নাম'), err: t('Enter the name of your organisation or initiative.', 'সংগঠন বা উদ্যোগের নাম লিখুন।') })}

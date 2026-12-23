@@ -22,6 +22,10 @@ node build.mjs
 
 The build stops and explains if a link is broken, a translation is missing or placeholder text is left in.
 
+## One-page version
+
+`node build.mjs --hosted <folder>` writes the whole site as a single document plus its assets, for hosts that serve only one page. This is how the claude.ai preview is made.
+
 ## Receiving form messages
 
 As supplied, the three forms (contact, donation notice, partnership) open the visitor's email app with the message already written. To have messages delivered directly:
