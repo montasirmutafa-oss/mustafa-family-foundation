@@ -12,6 +12,10 @@ export default {
   bkashOption: 'Send Money',   // what to tap in the bKash app: 'Send Money' or 'Payment'
   registration: '',  // for example 'NGO Affairs Bureau registration no. 1234'
 
+  // More about the founder, shown on the founder page. One line per paragraph:
+  //   ['English', 'বাংলা'],
+  founderBio: [],
+
   // Where the forms are delivered. Paste a Formspree (or similar) URL, e.g.
   // 'https://formspree.io/f/abcdwxyz'. While this is empty, the forms open the
   // visitor's own email app with the message already written.

@@ -35,6 +35,54 @@ window.startPage = (query) => {
     }
   }
 
+  /* The gold thread under the header shows how far through the page you are */
+  const thread = $('.thread');
+  let queued = false;
+  const pull = () => {
+    queued = false;
+    const room = document.documentElement.scrollHeight - innerHeight;
+    thread.style.setProperty('--read', room > 0 ? Math.min(1, scrollY / room) : 0);
+  };
+  window.stopThread?.();
+  const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(pull); } };
+  addEventListener('scroll', onScroll, { passive: true });
+  window.stopThread = () => removeEventListener('scroll', onScroll);
+  pull();
+
+  /* Buttons that open one panel of a set and close the others */
+  $$('.needs, .words').forEach((set) => {
+    const buttons = $$('button[aria-controls]', set);
+    buttons.forEach((b) => b.addEventListener('click', () => {
+      buttons.forEach((o) => {
+        const on = o === b, panel = $(`#${o.getAttribute('aria-controls')}`);
+        o.setAttribute('aria-expanded', on);
+        panel.toggleAttribute('data-closed', !on);
+        if (on && panel.matches('[data-cloth]')) window.Kantha.refresh(panel, 900);
+      });
+      // Closing a panel above can carry the open one off the top of the screen.
+      if (b.getBoundingClientRect().top < 90) b.scrollIntoView({ block: 'start' });
+    }));
+  });
+
+  /* Your name, sewn into the cloth */
+  const yours = $('#your-name');
+  if (yours) {
+    const word = $('[data-word]'), cloth = word.closest('[data-cloth]');
+    let wait;
+    const fit = () => {
+      word.style.fontSize = '';
+      const room = word.parentElement.clientWidth, size = parseFloat(getComputedStyle(word).fontSize);
+      if (word.offsetWidth > room) word.style.fontSize = `${Math.floor((size * room) / word.offsetWidth)}px`;
+    };
+    yours.addEventListener('input', () => {
+      word.textContent = yours.value.trim() || word.dataset.default;
+      fit();
+      clearTimeout(wait);
+      wait = setTimeout(() => window.Kantha.refresh(cloth, 1400), 180);
+    });
+    document.fonts.ready.then(fit);
+  }
+
   /* Copy buttons */
   async function copy(value) {
     try { await navigator.clipboard.writeText(value); return true; } catch { /* try the older way */ }

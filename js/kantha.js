@@ -124,17 +124,22 @@
     return out.sort((a, b) => a[5] - b[5]);
   }
 
-  function prepare(el) {
-    const canvas = el.querySelector(':scope > canvas');
+  /* Works out the quilting for a cloth: el sets the size, look the colours, and
+     seeds, flats and words what the rows flow around. */
+  function quilt(el, look, { seeds, flats, words = [], gap, len, space }) {
     const box = el.getBoundingClientRect();
     const w = Math.round(box.width), h = Math.round(box.height);
     if (!w || !h) return null;
     const W = Math.ceil(w / CELL) + 1, H = Math.ceil(h / CELL) + 1;
-    const gap = w < 620 ? 9 : 11;
 
     // Silhouettes of everything the quilting should flow around.
     const mask = new OffscreenCanvas(W, H), mc = mask.getContext('2d', { willReadFrequently: true });
-    el.querySelectorAll('[data-seed]').forEach((svg) => svg.querySelectorAll('path').forEach((p) => {
+    seeds.forEach((seed) => {
+      if (seed.tagName !== 'IMG') return;
+      const r = seed.getBoundingClientRect();
+      mc.drawImage(seed, (r.left - box.left) / CELL, (r.top - box.top) / CELL, r.width / CELL, r.height / CELL);
+    });
+    seeds.forEach((svg) => svg.querySelectorAll('path').forEach((p) => {
       const m = p.getScreenCTM();
       mc.setTransform(m.a / CELL, m.b / CELL, m.c / CELL, m.d / CELL, (m.e - box.left) / CELL, (m.f - box.top) / CELL);
       const path = new Path2D(p.getAttribute('d'));
@@ -143,7 +148,18 @@
       mc.stroke(path);
     }));
     mc.setTransform(1, 0, 0, 1, 0, 0);
-    el.querySelectorAll('[data-flat]').forEach((b) => {
+    words.forEach((word) => {
+      if (!word.firstChild) return;
+      const range = document.createRange(); range.selectNodeContents(word);
+      const r = range.getBoundingClientRect(), s = getComputedStyle(word), size = parseFloat(s.fontSize) / CELL;
+      mc.font = `${s.fontWeight} ${size}px ${s.fontFamily}`;
+      const m = mc.measureText(word.textContent);
+      const y = (r.top + r.height / 2 - box.top) / CELL + (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2;
+      mc.lineWidth = 2; mc.lineJoin = 'round';
+      mc.fillText(word.textContent, (r.left - box.left) / CELL, y);
+      mc.strokeText(word.textContent, (r.left - box.left) / CELL, y);
+    });
+    flats.forEach((b) => {
       const r = b.getBoundingClientRect(), pad = +b.dataset.flat || 6;
       mc.beginPath();
       mc.roundRect((r.left - box.left - pad) / CELL, (r.top - box.top - pad) / CELL,
@@ -153,7 +169,7 @@
     const g = distance(mc.getImageData(0, 0, W, H).data, W, H);
 
     // Cloth, puffed between the rows and lit from the top left.
-    const base = rgb(readColour(el, '--cloth'));
+    const base = rgb(readColour(look, '--cloth'));
     const img = new ImageData(W, H);
     const lift = (i) => Math.abs(Math.sin((Math.PI * g[i]) / gap));
     const depth = (base[0] + base[1] + base[2]) / 3 < 80 ? 13 : 11;
@@ -167,18 +183,35 @@
     const cloth = new OffscreenCanvas(W, H);
     cloth.getContext('2d').putImageData(img, 0, 0);
 
+    return {
+      cloth, w, h, W, H, base, frame: 0,
+      list: stitches(contours(g, W, H, gap), len, space),
+      thread: readColour(look, '--thread'), accent: readColour(look, '--thread-2'),
+      shade: base[0] + base[1] + base[2] < 420 ? 'rgba(0,0,0,.45)' : 'rgba(60,30,0,.22)',
+    };
+  }
+
+  function prepare(el) {
+    const canvas = el.querySelector(':scope > canvas');
+    const all = (q) => [...el.querySelectorAll(q)], small = el.offsetWidth < 620;
+    const s = quilt(el, el, {
+      seeds: all('[data-seed]').filter((x) => {
+        if (x.tagName !== 'IMG' || x.naturalWidth) return true;
+        x.addEventListener('load', () => refresh(el, 0), { once: true });
+        return false;
+      }),
+      flats: all('[data-flat]'), words: all('[data-word]'),
+      gap: small ? 9 : 11, len: small ? 5 : 6.5, space: small ? 4.5 : 5.5,
+    });
+    if (!s) return null;
+    const { w, h } = s;
     const dpr = Math.min(devicePixelRatio || 1, 2);
     canvas.width = w * dpr; canvas.height = h * dpr;
     const ctx = canvas.getContext('2d');
     ctx.scale(dpr, dpr);
     ctx.imageSmoothingQuality = 'high';
     ctx.lineCap = 'round';
-    const s = {
-      ctx, cloth, w, h, W, H, frame: 0,
-      list: stitches(contours(g, W, H, gap), w < 620 ? 5 : 6.5, w < 620 ? 4.5 : 5.5),
-      thread: readColour(el, '--thread'), accent: readColour(el, '--thread-2'),
-      shade: base[0] + base[1] + base[2] < 420 ? 'rgba(0,0,0,.45)' : 'rgba(60,30,0,.22)',
-    };
+    s.ctx = ctx;
     state.set(el, s);
     return s;
   }
@@ -219,7 +252,7 @@
 
   const supported = window.OffscreenCanvas && CanvasRenderingContext2D.prototype.roundRect;
   const sizes = new WeakMap();
-  let near, resize;
+  let near, view, resize;
 
   // Measure the cloth again after its contents change, then sew it.
   function refresh(el, ms) {
@@ -232,13 +265,20 @@
 
   function begin(root) {
     if (!supported) return;
-    near?.disconnect(); resize?.disconnect();
+    near?.disconnect(); view?.disconnect(); resize?.disconnect();
     near = new IntersectionObserver((es) => es.forEach((e) => {
       if (!e.isIntersecting) return;
       near.unobserve(e.target);
       sew(e.target, e.target.dataset.cloth === 'intro' ? 2600 : 0);
       resize.observe(e.target);
     }), { rootMargin: '400px' });
+    // data-cloth="scene" is sewn as you reach it.
+    view = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      view.unobserve(e.target);
+      sew(e.target, 1500);
+      resize.observe(e.target);
+    }), { threshold: 0.3 });
     resize = new ResizeObserver((es) => es.forEach(({ target }) => {
       const key = `${target.offsetWidth}x${target.offsetHeight}`;
       if (!sizes.has(target)) return sizes.set(target, key);
@@ -247,7 +287,7 @@
       refresh(target, 0);
     }));
     root.querySelectorAll('[data-cloth]').forEach((c) => {
-      near.observe(c);
+      (c.dataset.cloth === 'scene' && !still.matches ? view : near).observe(c);
       // Pointing at or tabbing to a linked patch sews it again.
       if (c.matches('a')) {
         c.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && sew(c, 700));
@@ -257,7 +297,7 @@
   }
 
   window.Kantha = {
-    refresh,
+    refresh, quilt, supported,
     // Text sets the shape of the quilting, so wait for the fonts, but not for long.
     start: (root) => Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]).then(() => begin(root)),
   };

@@ -20,6 +20,7 @@
       window.startPage(query);
       window.startCard();
       window.Kantha.start(site);
+      window.startTale();
       if (!section) scrollTo({ top: 0, behavior: 'instant' });
     }
     if (section) requestAnimationFrame(((s) => () => goTo(s))(section));

@@ -43,6 +43,30 @@ const art = {
     piece('M72 56H90C98 56 101 62 101 71H89C89 68 87 67 84 67H72Z', 'white', 'red') +
     piece('M95 78C100 85 102 88 102 91A7 7 0 0 1 88 91C88 88 90 85 95 78Z', 'blue', 'white') +
     piece('M36 98H92V108H36Z', 'red', 'gold'),
+  law:
+    piece('M56 16H64V100H56Z', 'white', 'red') +
+    piece('M60 8A8 8 0 1 1 59.9 8Z', 'gold', 'red') +
+    piece('M12 30C30 24 44 32 60 26C76 32 90 24 108 30L106 38C90 33 76 40 60 35C44 40 30 33 14 38Z', 'red', 'gold') +
+    line('M24 38L12 68M24 38L36 68M96 38L84 68M96 38L108 68', 'white') +
+    piece('M6 68H42C41 80 34 86 24 86S7 80 6 68Z', 'gold', 'red') +
+    piece('M78 68H114C113 80 106 86 96 86S79 80 78 68Z', 'gold', 'red') +
+    piece('M34 100H86V110H34Z', 'red', 'gold'),
+  // A family at home, under a curved Bengali roof.
+  home:
+    piece('M20 48H100V108H20Z', 'white', 'red') +
+    piece('M4 54C28 44 46 26 60 8C74 26 92 44 116 54C96 49 78 47 60 47S24 49 4 54Z', 'red', 'gold') +
+    piece('M30 106C29 86 32 76 42 76S55 86 54 106Z', 'forest', 'gold') +
+    piece('M42 57A8.5 8.5 0 1 1 41.9 57Z', 'gold', 'red') +
+    piece('M66 106C65 88 66 78 64 68C64 54 90 54 90 68C89 78 92 88 91 106Z', 'red', 'gold') +
+    piece('M77.500 60A7.500 7.500 0 1 1 77.400 60Z', 'gold', 'red') +
+    piece('M50 106C50 95 53 90 60 90S70 95 70 106Z', 'blue', 'white') +
+    piece('M60 75.500A7 7 0 1 1 59.900 75.500Z', 'gold', 'red'),
+  // Two kalka, the paisley sewn on wedding cloth.
+  two: ['', 'translate(120 0) scale(-1 1)'].map((m, i) => `<g transform="${m}">` +
+    piece('M57 101C31 96 8 78 8 50C8 28 23 14 39 14C52 14 59 24 56 33C53 41 44 39 43 46C42 56 57 62 57 101Z', i ? 'white' : 'gold', i ? 'red' : 'red') +
+    piece('M46 82C29 75 18 64 18 49C18 35 27 25 37 24C32 34 31 41 33 49C35 59 45 64 46 82Z', i ? 'gold' : 'white', 'red') +
+    line('M28 30L33 34M24 39L30 41M23 49L30 49M26 59L32 56M33 68L37 63', 'red') + '</g>').join(''),
+  world: '<path d="M60 4A56 56 0 1 1 59.9 4Z" style="fill:none"/>',
   // One petal for each of the 23 years being celebrated.
   lotus:
     ring(23, 60, 60, piece('M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z', 'red', 'gold')) +
