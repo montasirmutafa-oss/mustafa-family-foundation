@@ -9,9 +9,9 @@ while ($http.IsListening) {
     $response = $context.Response
     
     $localPath = $request.Url.LocalPath
-    if ($localPath -eq "/") { $localPath = "/index.html" }
+    if ($localPath.EndsWith("/")) { $localPath += "index.html" }
     
-    $filePath = Join-Path "d:\antigravity projects\mustafa family fondation 2.0" ($localPath.TrimStart('/').Replace('/', '\'))
+    $filePath = Join-Path $PSScriptRoot ($localPath.TrimStart('/').Replace('/', '\'))
     
     if (Test-Path $filePath -PathType Leaf) {
         $bytes = [System.IO.File]::ReadAllBytes($filePath)
@@ -22,6 +22,8 @@ while ($http.IsListening) {
         elseif ($filePath.EndsWith(".svg")) { $response.ContentType = "image/svg+xml" }
         elseif ($filePath.EndsWith(".png")) { $response.ContentType = "image/png" }
         elseif ($filePath.EndsWith(".jpg")) { $response.ContentType = "image/jpeg" }
+        elseif ($filePath.EndsWith(".webp")) { $response.ContentType = "image/webp" }
+        elseif ($filePath.EndsWith(".woff2")) { $response.ContentType = "font/woff2" }
         
         $response.ContentLength64 = $bytes.Length
         $response.OutputStream.Write($bytes, 0, $bytes.Length)
