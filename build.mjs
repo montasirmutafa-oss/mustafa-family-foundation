@@ -1,5 +1,6 @@
 // Builds the English pages in this folder and the Bangla pages in bn/.
 // Needs Node 18 or later and nothing else:  node build.mjs
+import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import config from './src/config.mjs';
 import { M_PATH, mark, motif } from './src/motifs.mjs';
@@ -9,6 +10,9 @@ const now = new Date();
 const since = now.getFullYear() - 2023 - (now < new Date(now.getFullYear(), 8, 22) ? 1 : 0);
 const c = { ...config, since, socials: Object.entries(config.social).filter(([, u]) => u) };
 const files = Object.keys(pages);
+// Browsers keep style and script files for a while. A mark that changes with the file's
+// contents stops a new page from being shown with an old copy of its design.
+const fresh = (f) => `${f}?v=${createHash('sha256').update(readFileSync(f)).digest('hex').slice(0, 8)}`;
 const address = (lang, file) => `${c.url}/${lang === 'bn' ? 'bn/' : ''}${file === 'index.html' ? '' : file}`;
 
 // Every page hands the reader on to the next part of the story.
@@ -100,14 +104,14 @@ ${onward(file, t)}
 <link rel="icon" type="image/svg+xml" href="${up}assets/favicon.svg">
 <link rel="apple-touch-icon" href="${up}assets/apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="${up}fonts/${t('alata', 'anek-bengali')}.woff2">
-<link rel="stylesheet" href="${up}css/style.css">
+<link rel="stylesheet" href="${up}${fresh('css/style.css')}">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">${JSON.stringify(org)}</script>
 </head>
 <body data-email="${c.email}" data-phone="${c.phoneIntl}" data-endpoint="${c.formEndpoint}">
 ${inner}
-<script src="${up}js/main.js" defer></script>
-${body.includes('data-cloth') ? `<script src="${up}js/kantha.js" defer></script>\n` : ''}${file === 'index.html' ? `<script src="${up}js/tale.js" defer></script>\n` : ''}${file === 'gift.html' ? `<script src="${up}js/card.js" defer></script>\n` : ''}</body>
+<script src="${up}${fresh('js/main.js')}" defer></script>
+${body.includes('data-cloth') ? `<script src="${up}${fresh('js/kantha.js')}" defer></script>\n` : ''}${file === 'index.html' ? `<script src="${up}${fresh('js/tale.js')}" defer></script>\n` : ''}${file === 'gift.html' ? `<script src="${up}${fresh('js/card.js')}" defer></script>\n` : ''}</body>
 </html>
 `;
 }
@@ -159,7 +163,7 @@ for (const file of files) {
 // The 404 page can appear at any depth, so its links start from the site's own folder.
 const base = new URL(c.url).pathname.replace(/\/$/, '');
 out['404.html'] = `<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found | Mustafa Family Foundation</title><meta name="robots" content="noindex"><link rel="icon" href="${base}/assets/favicon.svg"><link rel="stylesheet" href="${base}/css/style.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found | Mustafa Family Foundation</title><meta name="robots" content="noindex"><link rel="icon" href="${base}/assets/favicon.svg"><link rel="stylesheet" href="${base}/${fresh('css/style.css')}"></head>
 <body><main class="wrap band stack"><a class="brand" href="${base}/">${mark()}<span>Mustafa Family<br>Foundation</span></a><h1>We can’t find that page</h1><p class="lead">It may have moved. Try the <a href="${base}/">home page</a> or <a href="${base}/contact.html">contact us</a>.</p><p class="lead" lang="bn">পাতাটি খুঁজে পাওয়া যায়নি। <a href="${base}/bn/">মূল পাতায় ফিরে যান</a>।</p></main></body></html>
 `;
 out['assets/favicon.svg'] = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#112A12"/><path transform="translate(82 106) scale(.449)" fill="#EEBA2B" d="${M_PATH}"/></svg>\n`;
