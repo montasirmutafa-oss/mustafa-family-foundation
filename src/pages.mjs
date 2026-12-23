@@ -52,12 +52,12 @@ const programs = (t) => [
     need: t('We have papers we cannot read and a court date.', 'হাতে আদালতের কাগজ, কী লেখা বুঝি না।'),
     id: 'law', cloth: 'leaf', art: 'law', give: 'law',
     name: t('Law', 'আইন'),
-    title: t('Law and legal aid', 'আইন ও আইনি সহায়তা'),
-    short: t('Help to understand your rights and reach the right lawyer or legal aid service.', 'নিজের অধিকার বুঝতে এবং সঠিক আইনজীবী বা আইনি সহায়তা কেন্দ্রে পৌঁছাতে পাশে থাকা।'),
-    long: t('A legal problem is hard to face alone, and harder when nobody will explain it. We help people understand where they stand and find the right person to help.', 'আইনি সমস্যা একা সামলানো কঠিন, কেউ বুঝিয়ে না বললে আরও কঠিন। আমরা মানুষকে নিজের অবস্থানটা বুঝতে এবং সঠিক সহায়তা খুঁজে পেতে সাহায্য করি।'),
-    what: t('Guidance on rights, help with documents, and introductions to lawyers and legal aid services', 'অধিকার বিষয়ে পরামর্শ, কাগজপত্রে সহায়তা এবং আইনজীবী ও আইনি সহায়তা কেন্দ্রের সঙ্গে যোগাযোগ'),
-    who: t('People and families who cannot afford legal advice', 'যেসব মানুষ ও পরিবারের আইনি পরামর্শ নেওয়ার সামর্থ্য নেই'),
-    cta: t('Donate to legal aid', 'আইনি সহায়তায় দান করুন'),
+    title: t('Law and human rights', 'আইন ও মানবাধিকার'),
+    short: t('Help to claim your rights and seek justice: human rights, workers’ rights, immigrants’ rights and more.', 'মানবাধিকার, শ্রমিকের অধিকার, অভিবাসীর অধিকারসহ নিজের প্রাপ্য অধিকার ও ন্যায়বিচার চাইতে পাশে থাকা।'),
+    long: t('Rights mean little when nobody will help you claim them. Our family stands with people seeking justice, wherever in the world they are.', 'পাশে দাঁড়ানোর কেউ না থাকলে অধিকার শুধু কাগজেই থেকে যায়। পৃথিবীর যেখানেই হোক, ন্যায়বিচার চাওয়া মানুষের পাশে আমাদের পরিবার আছে।'),
+    what: t('Guidance on human rights, workers’ rights, immigrants’ rights and more, help with documents, and introductions to lawyers and legal aid services', 'মানবাধিকার, শ্রমিকের অধিকার, অভিবাসীর অধিকারসহ নানা বিষয়ে পরামর্শ, কাগজপত্রে সহায়তা এবং আইনজীবী ও আইনি সহায়তা কেন্দ্রের সঙ্গে যোগাযোগ'),
+    who: t('Workers, immigrants and families anywhere who cannot get justice on their own', 'যেকোনো দেশের শ্রমিক, অভিবাসী ও পরিবার, যাঁরা একা ন্যায়বিচার পাচ্ছেন না'),
+    cta: t('Donate to law and human rights', 'আইন ও মানবাধিকারে দান করুন'),
   },
   {
     need: t('The river came into the house.', 'নদীর পানি ঘরে ঢুকে গেছে।'),
@@ -258,7 +258,7 @@ ${needHelp(t, c)}`,
   </div>
 </div></section>
 <section class="band leaf"><div class="wrap split">
-  <div class="stack"><h2>${t('Our mission', 'আমাদের লক্ষ্য')}</h2><p class="lead">${t('To make a lasting difference in underprivileged communities across Bangladesh and beyond, through education, food, winter clothing, healthcare, legal aid, emergency relief and community projects.', 'শিক্ষা, খাদ্য, শীতবস্ত্র, চিকিৎসা, আইনি সহায়তা, জরুরি ত্রাণ ও সামাজিক উদ্যোগের মাধ্যমে বাংলাদেশ ও সারা বিশ্বের সুবিধাবঞ্চিত মানুষের জীবনে স্থায়ী পরিবর্তন আনা।')}</p></div>
+  <div class="stack"><h2>${t('Our mission', 'আমাদের লক্ষ্য')}</h2><p class="lead">${t('To make a lasting difference in underprivileged communities across Bangladesh and beyond, through education, food, winter clothing, healthcare, legal help, emergency relief and community projects.', 'শিক্ষা, খাদ্য, শীতবস্ত্র, চিকিৎসা, আইনি সহায়তা, জরুরি ত্রাণ ও সামাজিক উদ্যোগের মাধ্যমে বাংলাদেশ ও সারা বিশ্বের সুবিধাবঞ্চিত মানুষের জীবনে স্থায়ী পরিবর্তন আনা।')}</p></div>
   <div class="stack"><h2>${t('Our vision', 'আমাদের স্বপ্ন')}</h2><p class="lead">${t('A future where everyone, whatever their background, can live with dignity, learn, stay healthy and build a better life for their family.', 'এমন এক ভবিষ্যৎ, যেখানে যেকোনো অবস্থার মানুষ মর্যাদা নিয়ে বাঁচতে, শিখতে, সুস্থ থাকতে এবং পরিবারের জন্য ভালো জীবন গড়তে পারে।')}</p></div>
 </div></section>
 <section class="band"><div class="wrap">
@@ -278,7 +278,7 @@ ${needHelp(t, c)}`,
 
   'programs.html': (t, c) => ({
     title: t('Programs', 'কার্যক্রম'),
-    desc: t('What the foundation provides and who it is for: education, food, winter clothing, healthcare, law, emergency relief and community projects.', 'ফাউন্ডেশন কী দেয় এবং কাদের জন্য: শিক্ষা, খাদ্য, শীতবস্ত্র, চিকিৎসা, আইন, জরুরি ত্রাণ ও সামাজিক উদ্যোগ।'),
+    desc: t('What the foundation provides and who it is for: education, food, winter clothing, healthcare, law and human rights, emergency relief and community projects.', 'ফাউন্ডেশন কী দেয় এবং কাদের জন্য: শিক্ষা, খাদ্য, শীতবস্ত্র, চিকিৎসা, আইন ও মানবাধিকার, জরুরি ত্রাণ ও সামাজিক উদ্যোগ।'),
     body: `<div class="wrap" style="padding-block:clamp(3rem,6vw,5rem) 1.5rem">
   <h1>${t('Seven ways a family can help', 'সাতভাবে আমরা পাশে থাকি')}</h1>
   <p class="lead measure" style="margin-top:1.2rem">${t('What each program provides, and who it is for.', 'কোন কার্যক্রমে কী দেওয়া হয়, আর তা কাদের জন্য।')}</p>
