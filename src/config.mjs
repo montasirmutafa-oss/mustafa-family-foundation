@@ -8,7 +8,7 @@ export default {
 
   // Fill these in to show them beside the bKash number and in the footer. Donors
   // look for them, so they matter more than anything else on this page.
-  bkashName: '',     // the name on the bKash account
+  bkashName: 'Montasir Mustafa',     // the name on the bKash account
   bkashOption: 'Send Money',   // what to tap in the bKash app: 'Send Money' or 'Payment'
   registration: '',  // for example 'NGO Affairs Bureau registration no. 1234'
 
