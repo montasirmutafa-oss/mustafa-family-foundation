@@ -2,7 +2,7 @@
 // Needs Node 18 or later and nothing else:  node build.mjs
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import config from './src/config.mjs';
-import { M_PATH, mark } from './src/motifs.mjs';
+import { M_PATH, mark, motif } from './src/motifs.mjs';
 import { pages, uiText } from './src/pages.mjs';
 
 const now = new Date();
@@ -10,6 +10,21 @@ const since = now.getFullYear() - 2023 - (now < new Date(now.getFullYear(), 8, 2
 const c = { ...config, since, socials: Object.entries(config.social).filter(([, u]) => u) };
 const files = Object.keys(pages);
 const address = (lang, file) => `${c.url}/${lang === 'bn' ? 'bn/' : ''}${file === 'index.html' ? '' : file}`;
+
+// Every page hands the reader on to the next part of the story.
+const onward = (file, t) => {
+  const [next, art, colour, text] = {
+    'index.html': ['founder.html', 'two', 'gold', t('Meet the son who started it', 'যিনি শুরু করলেন, তাঁকে জানুন')],
+    'founder.html': ['about.html', 'home', 'forest', t('What the family believes', 'পরিবারটি যা বিশ্বাস করে')],
+    'about.html': ['programs.html', 'education', 'gold', t('What we do about it', 'আমরা যা করি')],
+    'programs.html': ['get-involved.html', 'lotus', 'blue', t('Where you come in', 'আপনি যেখানে যুক্ত হতে পারেন')],
+    'get-involved.html': ['contact.html', 'food', 'red', t('Come and talk to us', 'আসুন, কথা বলি')],
+    'partnerships.html': ['contact.html', 'food', 'red', t('Come and talk to us', 'আসুন, কথা বলি')],
+    'gift.html': ['index.html', 'lotus', 'forest', t('The anniversary that started it all', 'যে বিবাহবার্ষিকী থেকে সব শুরু')],
+    'contact.html': ['index.html', 'home', 'forest', t('Go back to where it began', 'ফিরে যান গল্পের শুরুতে')],
+  }[file];
+  return `<a class="onward cloth c-${colour}${colour === 'gold' ? '' : ' on-dark'}" href="${next}" data-cloth><canvas aria-hidden="true"></canvas><span class="wrap"><span data-flat="14"><span class="lead">${t('The story continues', 'গল্প এগিয়ে চলে')}</span><strong>${text}</strong></span>${motif(art)}</span></a>`;
+};
 
 function render(file, lang, hosted) {
   const t = (en, bn) => {
@@ -21,8 +36,8 @@ function render(file, lang, hosted) {
   const name = t('Mustafa Family Foundation', 'মোস্তফা ফ্যামিলি ফাউন্ডেশন');
   const full = file === 'index.html' ? page.title : `${page.title} | ${name}`;
   const nav = [
-    ['about.html', t('About', 'পরিচিতি')], ['programs.html', t('Programs', 'কার্যক্রম')],
-    ['get-involved.html', t('Get involved', 'যুক্ত হোন')], ['gift.html', t('Anniversary card', 'বার্ষিকীর কার্ড')], ['partnerships.html', t('Partnerships', 'অংশীদারত্ব')],
+    ['index.html', t('Our story', 'আমাদের গল্প')], ['founder.html', t('Founder', 'প্রতিষ্ঠাতা')], ['about.html', t('About', 'পরিচিতি')],
+    ['programs.html', t('Programs', 'কার্যক্রম')], ['get-involved.html', t('Take part', 'যুক্ত হোন')], ['partnerships.html', t('Partnerships', 'অংশীদারত্ব')],
     ['contact.html', t('Contact', 'যোগাযোগ')],
   ];
   const brand = `<a class="brand" href="index.html">${mark()}<span>${t('Mustafa Family<br>Foundation', 'মোস্তফা ফ্যামিলি<br>ফাউন্ডেশন')}</span></a>`;
@@ -42,16 +57,16 @@ function render(file, lang, hosted) {
   <button class="menu" type="button" aria-expanded="false" aria-controls="nav">${t('Menu', 'মেনু')}</button>
   <nav class="nav" id="nav" aria-label="${t('Main', 'প্রধান')}">
     ${nav.map(([h, l]) => `<a href="${h}"${h === file ? ' aria-current="page"' : ''}>${l}</a>`).join('\n    ')}
-    <a class="btn gold" href="get-involved.html#donate">${t('Donate', 'দান করুন')}</a>
   </nav>
-</div></header>
+</div><i class="thread" aria-hidden="true"></i></header>
 <main id="main" tabindex="-1">${body}
+${onward(file, t)}
 </main>
 <footer class="foot"><div class="wrap">
   <div class="foot-grid">
     <div>${brand}<p class="measure">${t('Started on 22 September 2023 in honour of Didarul Mustafa and Rokshan Ara Begum.', '২০২৩ সালের ২২ সেপ্টেম্বর দিদারুল মোস্তফা ও রোকশান আরা বেগমের সম্মানে যাত্রা শুরু।')}</p></div>
-    <div><h2>${t('Foundation', 'ফাউন্ডেশন')}</h2><ul>${nav.map(([h, l]) => `<li><a href="${h}">${l}</a></li>`).join('')}</ul></div>
-    <div><h2>${t('Programs', 'কার্যক্রম')}</h2><ul>${[['education', t('Education', 'শিক্ষা')], ['food-assistance', t('Food', 'খাদ্য')], ['winter-support', t('Winter', 'শীত')], ['healthcare', t('Healthcare', 'স্বাস্থ্য')], ['humanitarian', t('Emergencies', 'দুর্যোগ')], ['community', t('Community', 'সমাজ')]].map(([h, l]) => `<li><a href="programs.html#${h}">${l}</a></li>`).join('')}</ul></div>
+    <div><h2>${t('Foundation', 'ফাউন্ডেশন')}</h2><ul>${nav.map(([h, l]) => `<li><a href="${h}">${l}</a></li>`).join('')}<li><a href="gift.html">${t('Anniversary card', 'বার্ষিকীর কার্ড')}</a></li></ul></div>
+    <div><h2>${t('Programs', 'কার্যক্রম')}</h2><ul>${[['education', t('Education', 'শিক্ষা')], ['food-assistance', t('Food', 'খাদ্য')], ['winter-support', t('Winter', 'শীত')], ['healthcare', t('Healthcare', 'স্বাস্থ্য')], ['law', t('Law', 'আইন')], ['humanitarian', t('Emergencies', 'দুর্যোগ')], ['community', t('Community', 'সমাজ')]].map(([h, l]) => `<li><a href="programs.html#${h}">${l}</a></li>`).join('')}</ul></div>
     <div><h2>${t('Contact', 'যোগাযোগ')}</h2><ul><li><a href="mailto:${c.email}">${c.email}</a></li><li><a href="tel:${c.phoneIntl}">${c.phone}</a></li><li>${t('Chattogram, Bangladesh', 'চট্টগ্রাম, বাংলাদেশ')}</li>${c.socials.map(([n, u]) => `<li><a href="${u}">${n}</a></li>`).join('')}</ul></div>
   </div>
   <p class="foot-end">${c.registration ? `${c.registration}<br>` : ''}© ${t(now.getFullYear(), String(now.getFullYear()).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]))} ${name}</p>
@@ -92,7 +107,7 @@ function render(file, lang, hosted) {
 <body data-email="${c.email}" data-phone="${c.phoneIntl}" data-endpoint="${c.formEndpoint}">
 ${inner}
 <script src="${up}js/main.js" defer></script>
-${body.includes('data-cloth') ? `<script src="${up}js/kantha.js" defer></script>\n` : ''}${file === 'gift.html' ? `<script src="${up}js/card.js" defer></script>\n` : ''}</body>
+${body.includes('data-cloth') ? `<script src="${up}js/kantha.js" defer></script>\n` : ''}${file === 'index.html' ? `<script src="${up}js/tale.js" defer></script>\n` : ''}${file === 'gift.html' ? `<script src="${up}js/card.js" defer></script>\n` : ''}</body>
 </html>
 `;
 }
@@ -108,13 +123,13 @@ if (at > 0) {
     return `<template id="view-${id}" data-title="${v.title}" data-lang="${lang}">${v.inner.replaceAll('src="../', 'src="')}</template>`;
   }));
   for (const d of ['css', 'js', 'fonts', 'images']) mkdirSync(`${dir}/${d}`, { recursive: true });
-  for (const f of ['css/style.css', 'js/main.js', 'js/kantha.js', 'js/card.js', 'js/hosted.js', 'fonts/alata.woff2', 'fonts/anek-latin.woff2', 'fonts/anek-bengali.woff2', 'images/founder.webp', 'images/founder-face.webp']) copyFileSync(f, `${dir}/${f}`);
+  for (const f of ['css/style.css', 'js/main.js', 'js/kantha.js', 'js/card.js', 'js/tale.js', 'js/hosted.js', 'fonts/alata.woff2', 'fonts/anek-latin.woff2', 'fonts/anek-bengali.woff2', 'images/founder.webp', 'images/founder-face.webp', 'images/founder-cut.webp']) copyFileSync(f, `${dir}/${f}`);
   writeFileSync(`${dir}/index.html`, `<!DOCTYPE html>
 <html lang="en" data-hosted="1">
 <head>
 <meta charset="utf-8">
 <title>Mustafa Family Foundation</title>
-<meta name="claude:search" content="Website of the Mustafa Family Foundation, a family-run nonprofit in Chattogram, Bangladesh, in English and Bangla. Visitors read about its programs, find the bKash number, write a message or funding proposal, and make a stitched anniversary card. It looks like a nakshi kantha quilt in green and gold.">
+<meta name="claude:search" content="Website of the Mustafa Family Foundation, a family-run nonprofit in Chattogram, Bangladesh, in English and Bangla. Visitors read about its programs, meet the founder, write a message or funding proposal, and make a stitched anniversary card. It looks like a nakshi kantha quilt in green and gold.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#112a12">
 <link rel="stylesheet" href="css/style.css">
@@ -126,6 +141,7 @@ ${views.join('\n')}
 <script src="js/main.js"></script>
 <script src="js/kantha.js"></script>
 <script src="js/card.js"></script>
+<script src="js/tale.js"></script>
 <script src="js/hosted.js"></script>
 </body>
 </html>

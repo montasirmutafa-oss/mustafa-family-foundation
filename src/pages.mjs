@@ -1,8 +1,11 @@
 // All page content. Every string is written t('English', 'বাংলা').
 import { motif } from './motifs.mjs';
 
+const digits = (t) => (n) => t(String(n), String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]));
+
 const programs = (t) => [
   {
+    need: t('The school fees are due, and there is nothing left.', 'স্কুলের বেতন দিতে হবে, হাতে কিছুই নেই।'),
     id: 'education', cloth: 'gold', art: 'education', give: 'education',
     name: t('Education', 'শিক্ষা'),
     title: t('School support and scholarships', 'শিক্ষা সহায়তা ও বৃত্তি'),
@@ -13,7 +16,8 @@ const programs = (t) => [
     cta: t('Donate to education', 'শিক্ষায় দান করুন'),
   },
   {
-    id: 'food-assistance', cloth: 'red', art: 'food', give: 'food',
+    need: t('There is not enough for dinner tonight.', 'আজ রাতে সবার খাবার হবে না।'),
+    id: 'food-assistance', cloth: 'forest', art: 'food', give: 'food',
     name: t('Food', 'খাদ্য'),
     title: t('Food assistance', 'খাদ্য সহায়তা'),
     short: t('Ration packs of staple food for families who are running short.', 'যেসব পরিবারে খাবারের টানাটানি, তাদের জন্য নিত্যপ্রয়োজনীয় খাদ্যের প্যাকেট।'),
@@ -23,6 +27,7 @@ const programs = (t) => [
     cta: t('Donate to food assistance', 'খাদ্য সহায়তায় দান করুন'),
   },
   {
+    need: t('The nights are cold, and we share one blanket.', 'শীতের রাত, সবাই মিলে একটাই কম্বল।'),
     id: 'winter-support', cloth: 'leaf', art: 'winter', give: 'winter',
     name: t('Winter', 'শীত'),
     title: t('Winter clothing and blankets', 'শীতবস্ত্র ও কম্বল'),
@@ -33,6 +38,7 @@ const programs = (t) => [
     cta: t('Donate to winter relief', 'শীতার্তদের জন্য দান করুন'),
   },
   {
+    need: t('The hospital wants to be paid first.', 'হাসপাতাল আগে টাকা চাইছে।'),
     id: 'healthcare', cloth: 'blue', art: 'healthcare', give: 'healthcare',
     name: t('Healthcare', 'স্বাস্থ্য'),
     title: t('Medical bills and medicine', 'চিকিৎসা ব্যয় ও ওষুধ'),
@@ -43,7 +49,19 @@ const programs = (t) => [
     cta: t('Donate to healthcare', 'চিকিৎসা সহায়তায় দান করুন'),
   },
   {
-    id: 'humanitarian', cloth: 'forest', art: 'humanitarian', give: 'humanitarian',
+    need: t('We have papers we cannot read and a court date.', 'হাতে আদালতের কাগজ, কী লেখা বুঝি না।'),
+    id: 'law', cloth: 'leaf', art: 'law', give: 'law',
+    name: t('Law', 'আইন'),
+    title: t('Law and legal aid', 'আইন ও আইনি সহায়তা'),
+    short: t('Help to understand your rights and reach the right lawyer or legal aid service.', 'নিজের অধিকার বুঝতে এবং সঠিক আইনজীবী বা আইনি সহায়তা কেন্দ্রে পৌঁছাতে পাশে থাকা।'),
+    long: t('A legal problem is hard to face alone, and harder when nobody will explain it. We help people understand where they stand and find the right person to help.', 'আইনি সমস্যা একা সামলানো কঠিন, কেউ বুঝিয়ে না বললে আরও কঠিন। আমরা মানুষকে নিজের অবস্থানটা বুঝতে এবং সঠিক সহায়তা খুঁজে পেতে সাহায্য করি।'),
+    what: t('Guidance on rights, help with documents, and introductions to lawyers and legal aid services', 'অধিকার বিষয়ে পরামর্শ, কাগজপত্রে সহায়তা এবং আইনজীবী ও আইনি সহায়তা কেন্দ্রের সঙ্গে যোগাযোগ'),
+    who: t('People and families who cannot afford legal advice', 'যেসব মানুষ ও পরিবারের আইনি পরামর্শ নেওয়ার সামর্থ্য নেই'),
+    cta: t('Donate to legal aid', 'আইনি সহায়তায় দান করুন'),
+  },
+  {
+    need: t('The river came into the house.', 'নদীর পানি ঘরে ঢুকে গেছে।'),
+    id: 'humanitarian', cloth: 'red', art: 'humanitarian', give: 'humanitarian',
     name: t('Emergencies', 'দুর্যোগ'),
     title: t('Emergency relief', 'জরুরি ত্রাণ'),
     short: t('Clean water, hygiene kits and shelter after floods and storms.', 'বন্যা ও ঝড়ের পর বিশুদ্ধ পানি, স্বাস্থ্যসুরক্ষা সামগ্রী ও আশ্রয়।'),
@@ -53,7 +71,8 @@ const programs = (t) => [
     cta: t('Donate to emergency relief', 'জরুরি ত্রাণে দান করুন'),
   },
   {
-    id: 'community', cloth: 'gold', art: 'community',
+    need: t('The walk to clean water takes an hour.', 'খাবার পানি আনতে এক ঘণ্টা হাঁটতে হয়।'),
+    id: 'community', cloth: 'blue', art: 'community',
     name: t('Community', 'সমাজ'),
     title: t('Community projects', 'সামাজিক উদ্যোগ'),
     short: t('Tube wells and skills workshops, built with local partners.', 'স্থানীয় সহযোগীদের সঙ্গে নলকূপ স্থাপন ও দক্ষতা প্রশিক্ষণ।'),
@@ -82,8 +101,25 @@ const needHelp = (t, c) => `<section class="need" id="need-help"><div class="wra
     <div class="actions"><a class="btn call" href="tel:${c.phoneIntl}">${t(`Call ${c.phone}`, `ফোন করুন ${c.phone}`)}</a><a href="contact.html?subject=Need-Help#contact-form">${t('Write to us instead', 'লিখে জানান')}</a></div></div>
   <div class="stack"><p>${t('It helps to have these ready:', 'এই তথ্যগুলো হাতের কাছে রাখলে সুবিধা হবে:')}</p>
     <ul class="ready"><li>${t('who needs help, and where they are', 'কার সাহায্য দরকার, তিনি কোথায় আছেন')}</li><li>${t('what has happened and what is needed', 'কী হয়েছে, কী প্রয়োজন')}</li><li>${t('a phone number we can call back', 'যে নম্বরে আমরা ফোন করতে পারব')}</li></ul>
-    <p>${t('We can’t help in every case. If someone’s life is in danger, call <a href="tel:999">999</a> first.', 'সব ক্ষেত্রে আমরা সাহায্য করতে পারি না। কারও জীবন ঝুঁকিতে থাকলে আগে <a href="tel:999">৯৯৯</a> নম্বরে ফোন করুন।')}</p></div>
+    <p>${t('We can’t help in every case. If someone’s life is in danger, call your local emergency number first. In Bangladesh it is <a href="tel:999">999</a>.', 'সব ক্ষেত্রে আমরা সাহায্য করতে পারি না। কারও জীবন ঝুঁকিতে থাকলে আগে জরুরি নম্বরে ফোন করুন। বাংলাদেশে নম্বরটি <a href="tel:999">৯৯৯</a>।')}</p></div>
 </div></section>`;
+
+// The founder's own words, opened out into the work each part of them stands for.
+const quote = (t) => {
+  const p = Object.fromEntries(programs(t).map((x) => [x.id, x]));
+  const part = (id, text, list) => ({ id, text, list: list.map((k) => p[k]) });
+  const parts = [
+    part('share', t('privilege is shared', 'সুযোগ-সুবিধা ভাগাভাগি হোক'), ['food-assistance', 'winter-support']),
+    part('ease', t('hardship is eased', 'কষ্ট কমুক'), ['healthcare', 'law', 'humanitarian']),
+    part('open', t('opportunities are opened', 'সুযোগের দুয়ার খুলুক'), ['education', 'community']),
+  ];
+  const [a, b, d] = parts.map((x, i) => `<button type="button" aria-expanded="${!i}" aria-controls="means-${x.id}">${x.text}</button>`);
+  return `<div class="words">
+  <blockquote>${t(`“We believe that real gratitude is expressed through action. By building a family foundation, we aim to ensure that ${a}, ${b}, and ${d} for children and families who need them most.”`, `“আমরা বিশ্বাস করি, সত্যিকারের কৃতজ্ঞতা প্রকাশ পায় কাজের মধ্য দিয়ে। এই পারিবারিক ফাউন্ডেশনের মাধ্যমে আমরা চাই ${a}, ${b}, আর যাদের সবচেয়ে বেশি প্রয়োজন সেই শিশু ও পরিবারগুলোর জন্য ${d}।”`)}</blockquote>
+  ${parts.map((x, i) => `<div class="means" id="means-${x.id}"${i ? ' data-closed' : ''}>${x.list.map((q) => `<a href="programs.html#${q.id}">${motif(q.art)}<span>${q.title}</span></a>`).join('')}</div>`).join('\n  ')}
+</div>`;
+};
+const portrait = (t) => `<img class="cutout" src="images/founder-cut.webp" width="363" height="482" data-seed alt="${t('Montasir Mustafa, smiling, with arms folded', 'হাসিমুখে হাত ভাঁজ করে দাঁড়িয়ে মোনতাসির মোস্তফা')}">`;
 
 const cloth = '<canvas aria-hidden="true"></canvas>';
 const title = (colour, art, h1, lead) => `
@@ -111,74 +147,108 @@ const choose = (t) => ['', t('Choose one', 'একটি বেছে নিন'
 
 export const pages = {
   'index.html': (t, c) => {
-    const list = programs(t);
+    const n = digits(t);
+    const beats = [
+      ['forest', 'home', t('Home', 'ঘর'), `<h1>${t('We are a family. This is our story.', 'আমরা একটি পরিবার। এটি আমাদের গল্প।')}</h1>
+        <p class="lead">${t('The Mustafa Family Foundation began in one home in Chattogram. It is for people in Bangladesh and beyond.', 'মোস্তফা ফ্যামিলি ফাউন্ডেশনের শুরু চট্টগ্রামের একটি ঘর থেকে। এটি বাংলাদেশ ও সারা বিশ্বের মানুষের জন্য।')}</p>
+        <p class="begin"><button class="btn gold" type="button" data-go="1">${t('Begin the story', 'গল্পটি শুরু করুন')}</button></p>`],
+      ['red', 'two', n(2000), `<h2>${t('It starts with two people', 'শুরুটা দুজন মানুষকে নিয়ে')}</h2>
+        <p class="lead">${t('In 2000, Didarul Mustafa and Rokshan Ara Begum were married.', '২০০০ সালে দিদারুল মোস্তফা ও রোকশান আরা বেগমের বিয়ে হয়।')}</p>`],
+      ['gold', 'lotus', t('23 years', '২৩ বছর'), `<p class="count" aria-hidden="true">${n(23)}</p><h2>${t('They made a home, one year at a time', 'বছরের পর বছর, একটু একটু করে গড়া সংসার')}</h2>
+        <p class="lead">${t('Every petal is a year of their marriage. There are 23.', 'প্রতিটি পাপড়ি তাঁদের দাম্পত্যের একটি বছর। মোট ২৩টি।')}</p>`],
+      ['gold', '', n(2023), `<h2>${t('Then their son turned the day into a gift', 'তারপর ছেলে দিনটিকে বানালেন উপহার')}</h2>
+        <p class="lead">${t('For their 23rd anniversary, on 22 September 2023, Montasir started a foundation in their honour. The family chose it over a party, so that the day would go on helping people.', '২০২৩ সালের ২২ সেপ্টেম্বর, ২৩তম বিবাহবার্ষিকীতে, মোনতাসির তাঁদের সম্মানে একটি ফাউন্ডেশন শুরু করেন। অনুষ্ঠানের বদলে পরিবার এটিই বেছে নেয়, যাতে দিনটি মানুষের কাজে লাগতে থাকে।')}</p>`],
+      ['blue', 'world', t('The world', 'বিশ্ব'), `<h2>${t('Care travels further than one home', 'ভালোবাসা এক ঘরে আটকে থাকে না')}</h2>
+        <p class="lead">${t('Our home is Chattogram. Our work is for families in Bangladesh and beyond, wherever they are.', 'আমাদের ঘর চট্টগ্রামে। আমাদের কাজ বাংলাদেশ ও এর বাইরে, যেখানেই থাকুক, সব পরিবারের জন্য।')}</p>
+        <p class="turn">${t('Drag the globe to turn it.', 'গ্লোবটি টেনে ঘোরান।')}</p>`],
+    ];
     return {
-      title: t('Mustafa Family Foundation: help for families in Bangladesh', 'মোস্তফা ফ্যামিলি ফাউন্ডেশন: বাংলাদেশের পরিবারগুলোর পাশে'),
-      desc: t('A family-run nonprofit in Chattogram helping families in Bangladesh with school costs, food, winter clothing, medical bills and emergency relief.', 'চট্টগ্রামভিত্তিক পারিবারিক অলাভজনক সংগঠন। শিক্ষা, খাদ্য, শীতবস্ত্র, চিকিৎসা ও জরুরি ত্রাণ নিয়ে বাংলাদেশের পরিবারগুলোর পাশে।'),
+      title: t('Mustafa Family Foundation: a family story', 'মোস্তফা ফ্যামিলি ফাউন্ডেশন: একটি পরিবারের গল্প'),
+      desc: t('A family foundation from Chattogram, for people in Bangladesh and beyond. It began in 2023 as a son’s gift for his parents’ 23rd wedding anniversary.', 'চট্টগ্রামের একটি পারিবারিক ফাউন্ডেশন, বাংলাদেশ ও সারা বিশ্বের মানুষের জন্য। ২০২৩ সালে বাবা-মায়ের ২৩তম বিবাহবার্ষিকীতে ছেলের উপহার হিসেবে এর শুরু।'),
       body: `
-<section class="hero cloth c-forest on-dark" data-cloth="intro">${cloth}
-  <div class="wrap">
-    <div class="text stack" data-flat="18">
-      <h1>${t('Help for families in Bangladesh, begun as an anniversary gift', 'বিপদে-আপদে পরিবারগুলোর পাশে')}</h1>
-      <p class="lead measure">${t('In 2023 Montasir Mustafa marked his parents’ 23rd wedding anniversary by starting a foundation. It helps with school, food, warm clothing, medical bills and emergency relief.', '২০২৩ সালে বাবা-মায়ের ২৩তম বিবাহবার্ষিকীতে মোনতাসির মোস্তফা এই ফাউন্ডেশন শুরু করেন। শিক্ষা, খাদ্য, শীতবস্ত্র, চিকিৎসা ও জরুরি ত্রাণ নিয়ে আমরা বাংলাদেশের পরিবারগুলোর পাশে আছি।')}</p>
-      <div class="actions"><a class="btn gold" href="get-involved.html#donate">${t('Donate', 'দান করুন')}</a><a href="#need-help">${t('I need help', 'আমার সাহায্য দরকার')}</a></div>
-    </div>
-    ${motif('lotus')}
+<section class="tale" aria-label="${t('Our story', 'আমাদের গল্প')}" data-digits="${n('0123456789')}">
+  <div class="stage">${cloth}
+    ${beats.map(([colour, art, , html]) => `<div class="beat c-${colour}">
+      <div class="say">${html}</div>
+      ${art ? `<div class="fig fig-${art}">${motif(art)}${art === 'world' ? '<canvas class="globe" aria-hidden="true"></canvas>' : ''}</div>` : ''}
+    </div>`).join('\n    ')}
+    <div class="places" role="group" aria-label="${t('Parts of the story', 'গল্পের অংশ')}">${beats.map(([, , name], i) => `<button type="button" data-go="${i}">${name}</button>`).join('')}</div>
   </div>
 </section>
 
-<section class="pay leaf" aria-labelledby="give">
-  <div class="cloth c-gold" data-cloth>${cloth}
-    <div data-flat="16"><h2 id="give" class="lead" style="font-family:var(--text);font-weight:600">${t('Donate by bKash', 'বিকাশে দান করুন')}</h2><span class="number">${c.bkash}</span></div>
-    <button class="btn" type="button" data-copy="${c.bkash}" data-flat="8">${t('Copy number', 'নম্বর কপি করুন')}</button>
+<section class="band needs-band" aria-labelledby="work"><div class="wrap">
+  <div class="intro"><h2 id="work">${t('Now imagine it is your family', 'এবার ভাবুন, এটি আপনার পরিবার')}</h2>
+    <p class="lead">${t('One hard week can change everything. Choose one, and see what we do about it.', 'একটি কঠিন সপ্তাহ সব বদলে দিতে পারে। একটি বেছে নিন, দেখুন আমরা কী করি।')}</p></div>
+  <div class="needs">
+    ${programs(t).map((p, i) => `<h3 class="need-q"><button type="button" aria-expanded="${!i}" aria-controls="need-${p.id}">${p.need}</button></h3>
+    <div class="need-a cloth c-${p.cloth}" id="need-${p.id}" data-cloth${i ? ' data-closed' : ''}>${cloth}${motif(p.art)}<div data-flat="12"><h4>${p.title}</h4><p>${p.short}</p><p><a href="programs.html#${p.id}">${t(`How we help: ${p.name.toLowerCase()}`, `আরও জানুন: ${p.name}`)}</a></p></div></div>`).join('\n    ')}
   </div>
-  <div class="stack" style="align-self:center">
-    <p class="lead">${t('All of it goes to the programs. The founding family pays the running costs.', 'পুরোটাই যায় কার্যক্রমে। পরিচালন ব্যয় বহন করে প্রতিষ্ঠাতা পরিবার।')}</p>
-    ${vouch(t, c)}
-    <p><a href="get-involved.html#donate">${t('How to donate, step by step', 'কীভাবে দান করবেন, ধাপে ধাপে')}</a></p>
-  </div>
-</section>
-
-<section class="band" aria-labelledby="work">
-  <div class="wrap intro">
-    <h2 id="work">${t('Where the help goes', 'সহায়তা যেখানে পৌঁছায়')}</h2>
-    <p class="lead">${t('Some of it is needed tonight: a meal, a blanket, a hospital bill. Some of it takes years, like seeing a student through school.', 'কিছু সহায়তা দরকার আজ রাতেই: এক বেলার খাবার, একটি কম্বল, হাসপাতালের বিল। আবার কিছু কাজে লাগে বছরের পর বছর, যেমন একজন শিক্ষার্থীর পড়াশোনা শেষ করানো।')}</p>
-  </div>
-  <div class="quilt">
-    ${list.map((p) => `<a class="patch cloth c-${p.cloth}" data-cloth href="programs.html#${p.id}">${cloth}${motif(p.art)}<div class="patch-text" data-flat="10"><h3>${p.title}</h3><p>${p.short}</p></div></a>`).join('\n    ')}
-  </div>
-</section>
-
-${needHelp(t, c)}
-
-<section class="wrap band" aria-labelledby="story">
-  <div class="split">
-    <h2 id="story">${t('Twenty-three years, then a gift', 'তেইশ বছর, তারপর একটি উপহার')}</h2>
-    <div class="stack">
-      <p class="lead">${t('Didarul Mustafa and Rokshan Ara Begum reached their 23rd wedding anniversary on 22 September 2023. Instead of a party, the family started something that would last longer than an evening.', '২০২৩ সালের ২২ সেপ্টেম্বর ছিল দিদারুল মোস্তফা ও রোকশান আরা বেগমের ২৩তম বিবাহবার্ষিকী। অনুষ্ঠানের বদলে পরিবারটি এমন কিছু শুরু করে, যা এক সন্ধ্যার চেয়ে অনেক বেশি দিন টিকে থাকবে।')}</p>
-      <p><a href="about.html#founding-story">${t('Read the founding story', 'শুরুর গল্প পড়ুন')}</a></p>
-    </div>
-  </div>
-  <ol class="years" aria-hidden="true">${'<li></li>'.repeat(23)}<li class="gift">${motif('lotus')}</li>${'<li class="since"></li>'.repeat(c.since)}</ol>
-  <div class="years-key"><p>${t('One stitch for each of 23 years of marriage', 'দাম্পত্যের ২৩ বছরের প্রতিটির জন্য একটি ফোঁড়')}</p><p>${t('One for each year of the foundation', 'ফাউন্ডেশনের প্রতি বছরের জন্য একটি')}</p></div>
-</section>
-
-<section class="gift cloth c-blue on-dark" data-cloth>${cloth}<div class="wrap">
-  <div class="stack" data-flat="16"><h2>${t('Celebrating an anniversary?', 'সামনে বিবাহবার্ষিকী?')}</h2><p class="lead">${t('Stitch a card with a petal for every year, and give in their honour.', 'প্রতি বছরের জন্য একটি পাপড়ি দিয়ে কার্ড বানান, আর তাঁদের সম্মানে দান করুন।')}</p><p><a class="btn gold" href="gift.html">${t('Make a card', 'কার্ড বানান')}</a></p></div>
-  ${motif('lotus')}
 </div></section>
 
-<section class="band"><div class="wrap ways" style="margin-top:0">
-  <div><h2>${t('Volunteer', 'স্বেচ্ছাসেবক হোন')}</h2><p class="measure" style="margin-top:.8rem">${t('Help hand out winter clothing and food, or join a community survey.', 'শীতবস্ত্র ও খাবার বিতরণে হাত লাগান, কিংবা মাঠপর্যায়ের জরিপে অংশ নিন।')}</p><a href="contact.html?subject=Volunteer">${t('Offer your time', 'সময় দিতে চাই')}</a></div>
-  <div><h2>${t('Work with us', 'একসঙ্গে কাজ করুন')}</h2><p class="measure" style="margin-top:.8rem">${t('NGOs, community groups and individuals can apply for funding or a joint project.', 'এনজিও, সামাজিক সংগঠন বা ব্যক্তি, সবাই তহবিল বা যৌথ প্রকল্পের জন্য আবেদন করতে পারেন।')}</p><a href="partnerships.html">${t('Send a proposal', 'প্রস্তাব পাঠান')}</a></div>
-</div></section>`,
+<section class="founder" id="founder" aria-labelledby="montasir">
+  <div class="cloth c-gold founder-cloth" data-cloth="scene">${cloth}${portrait(t)}</div>
+  <div class="founder-text stack">
+    <h2 id="montasir">${t('Montasir Mustafa', 'মোনতাসির মোস্তফা')}</h2>
+    <p>${t('Founder and Managing Director', 'প্রতিষ্ঠাতা ও ব্যবস্থাপনা পরিচালক')}</p>
+    <p class="lead">${t('When his parents had been married for 23 years, Montasir gave them a foundation. He has led it ever since.', 'বাবা-মায়ের বিয়ের ২৩ বছর পূর্ণ হলে মোনতাসির তাঁদের উপহার দেন একটি ফাউন্ডেশন। সেই থেকে তিনিই এর নেতৃত্ব দিচ্ছেন।')}</p>
+    ${quote(t)}
+    <p><a href="founder.html">${t('Read Montasir’s part of the story', 'মোনতাসিরের গল্প পড়ুন')}</a></p>
+  </div>
+</section>
+
+<section class="yours cloth c-forest on-dark" data-cloth="scene" aria-labelledby="yours">${cloth}<div class="wrap">
+  <div class="yours-ask stack" data-flat="16">
+    <h2 id="yours">${t('The next part has your name in it', 'গল্পের পরের অংশে আপনার নাম')}</h2>
+    <div class="field"><label for="your-name">${t('Type your name to sew it into the cloth', 'নাম লিখুন, কাপড়ে সেলাই হয়ে যাবে')}</label><input id="your-name" maxlength="22" autocomplete="given-name"></div>
+    <p>${t('It stays on your screen. We don’t collect it.', 'এটি শুধু আপনার স্ক্রিনেই থাকে। আমরা সংগ্রহ করি না।')}</p>
+  </div>
+  <p class="word" aria-hidden="true"><span data-word data-default="${t('You', 'আপনি')}">${t('You', 'আপনি')}</span></p>
+</div></section>
+<section class="band"><div class="wrap ways three" style="margin-top:0">
+  <div><h3>${t('Give your time', 'সময় দিন')}</h3><p>${t('Help hand out winter clothing and food, or join a community survey.', 'শীতবস্ত্র ও খাবার বিতরণে হাত লাগান, কিংবা মাঠপর্যায়ের জরিপে অংশ নিন।')}</p><a href="contact.html?subject=Volunteer#contact-form">${t('Volunteer', 'স্বেচ্ছাসেবক হোন')}</a></div>
+  <div><h3>${t('Bring a project', 'প্রকল্প নিয়ে আসুন')}</h3><p>${t('NGOs, community groups and individuals can work with us, wherever they are based.', 'এনজিও, সামাজিক সংগঠন বা ব্যক্তি, যেখান থেকেই হোক, আমাদের সঙ্গে কাজ করতে পারেন।')}</p><a href="partnerships.html">${t('Send a proposal', 'প্রস্তাব পাঠান')}</a></div>
+  <div><h3>${t('Celebrate your own family', 'নিজের পরিবারকে নিয়ে উদ্‌যাপন করুন')}</h3><p>${t('Make an anniversary card with a petal for every year.', 'প্রতি বছরের জন্য একটি পাপড়ি দিয়ে বিবাহবার্ষিকীর কার্ড বানান।')}</p><a href="gift.html">${t('Make a card', 'কার্ড বানান')}</a></div>
+</div></section>
+
+${needHelp(t, c)}`,
     };
   },
+
+  'founder.html': (t, c) => ({
+    title: t('Montasir Mustafa, founder', 'মোনতাসির মোস্তফা, প্রতিষ্ঠাতা'),
+    desc: t('Montasir Mustafa founded the Mustafa Family Foundation on 22 September 2023 in honour of his parents, and leads it today.', 'মোনতাসির মোস্তফা ২০২৩ সালের ২২ সেপ্টেম্বর বাবা-মায়ের সম্মানে মোস্তফা ফ্যামিলি ফাউন্ডেশন প্রতিষ্ঠা করেন এবং এখন এর নেতৃত্ব দিচ্ছেন।'),
+    body: `
+<section class="founder-hero cloth c-gold" data-cloth="intro">${cloth}<div class="wrap">
+  <div class="stack" data-flat="18"><h1>${t('Montasir Mustafa', 'মোনতাসির মোস্তফা')}</h1><p class="lead">${t('Son of Didarul and Rokshan. Founder and Managing Director of the Mustafa Family Foundation.', 'দিদারুল ও রোকশানের ছেলে। মোস্তফা ফ্যামিলি ফাউন্ডেশনের প্রতিষ্ঠাতা ও ব্যবস্থাপনা পরিচালক।')}</p></div>
+  ${portrait(t)}
+</div></section>
+<section class="band"><div class="wrap split">
+  <h2>${t('A present that could not be wrapped', 'যে উপহার মোড়কে ভরা যায় না')}</h2>
+  <div class="stack">
+    <p class="lead">${t('On 22 September 2023 his parents, Didarul Mustafa and Rokshan Ara Begum, had been married for 23 years. Montasir wanted to thank them with something that would last.', '২০২৩ সালের ২২ সেপ্টেম্বর তাঁর বাবা-মা দিদারুল মোস্তফা ও রোকশান আরা বেগমের বিয়ের ২৩ বছর পূর্ণ হয়। মোনতাসির চেয়েছিলেন এমন কিছু দিয়ে তাঁদের কৃতজ্ঞতা জানাতে, যা টিকে থাকবে।')}</p>
+    <p>${t('So he took what the family had given him and turned it outward. The foundation he started that day carries their name.', 'তাই পরিবারের কাছ থেকে যা পেয়েছেন, তা তিনি ছড়িয়ে দিলেন অন্যদের মাঝে। সেদিন যে ফাউন্ডেশনের শুরু, তা বহন করছে তাঁদেরই নাম।')}</p>
+    ${(c.founderBio || []).map(([en, bn]) => `<p>${t(en, bn)}</p>`).join('\n    ')}
+  </div>
+</div></section>
+<section class="band leaf"><div class="wrap split">
+  <div class="stack"><h2>${t('In his words', 'তাঁর কথায়')}</h2><p class="lead measure">${t('Open each promise to see the work behind it.', 'প্রতিটি অঙ্গীকার খুলে দেখুন, তার পেছনে কোন কাজ।')}</p></div>
+  ${quote(t)}
+</div></section>
+<section class="band"><div class="wrap split">
+  <h2>${t('What he does today', 'এখন তিনি যা করেন')}</h2>
+  <div class="stack"><dl class="facts lead">
+    <div><dt>${t('Sets the direction', 'দিকনির্দেশনা দেন')}</dt><dd>${t('He decides where the foundation goes next.', 'ফাউন্ডেশন এরপর কোন পথে যাবে, সেই সিদ্ধান্ত নেন।')}</dd></div>
+    <div><dt>${t('Works with partners', 'সহযোগীদের সঙ্গে কাজ করেন')}</dt><dd>${t('He leads its work with NGOs and other organisations.', 'এনজিও ও অন্যান্য সংগঠনের সঙ্গে যৌথ কাজের নেতৃত্ব দেন।')}</dd></div>
+    <div><dt>${t('Stays close to people', 'মানুষের কাছাকাছি থাকেন')}</dt><dd>${t('He leads community outreach in education, seasonal relief and healthcare.', 'শিক্ষা, মৌসুমি সহায়তা ও স্বাস্থ্য কার্যক্রমে মাঠপর্যায়ের কাজের নেতৃত্ব দেন।')}</dd></div>
+  </dl>
+  <p style="margin-top:2rem"><a class="btn" href="contact.html#contact-form">${t('Write to Montasir', 'মোনতাসিরকে লিখুন')}</a></p></div>
+</div></section>`,
+  }),
 
   'about.html': (t) => ({
     title: t('About us', 'আমাদের সম্পর্কে'),
     desc: t('How the Mustafa Family Foundation began on 22 September 2023, who runs it, and what it stands for.', '২০২৩ সালের ২২ সেপ্টেম্বর কীভাবে মোস্তফা ফ্যামিলি ফাউন্ডেশনের শুরু, কারা এটি চালান এবং কী তাদের আদর্শ।'),
-    body: `${title('forest', 'lotus', t('A family looking after other families', 'এক পরিবার, আরও অনেক পরিবারের পাশে'), t('We are a nonprofit, non-governmental organisation based in Chattogram, working in Bangladesh.', 'আমরা চট্টগ্রামভিত্তিক একটি অলাভজনক বেসরকারি সংগঠন। কাজ করি বাংলাদেশের মানুষের জন্য।'))}
+    body: `${title('forest', 'lotus', t('A family looking after other families', 'এক পরিবার, আরও অনেক পরিবারের পাশে'), t('We are a nonprofit, non-governmental organisation with its home in Chattogram and its eyes on Bangladesh and beyond.', 'আমরা একটি অলাভজনক বেসরকারি সংগঠন। আমাদের ঘর চট্টগ্রামে, কাজ বাংলাদেশ ও সারা বিশ্বের মানুষের জন্য।'))}
 <section class="band" id="founding-story"><div class="wrap split">
   <h2>${t('How it began', 'যেভাবে শুরু')}</h2>
   <div class="stack">
@@ -188,19 +258,10 @@ ${needHelp(t, c)}
   </div>
 </div></section>
 <section class="band leaf"><div class="wrap split">
-  <div class="stack"><h2>${t('Our mission', 'আমাদের লক্ষ্য')}</h2><p class="lead">${t('To make a lasting difference in underprivileged communities through education, food, winter clothing, healthcare, emergency relief and community projects.', 'শিক্ষা, খাদ্য, শীতবস্ত্র, চিকিৎসা, জরুরি ত্রাণ ও সামাজিক উদ্যোগের মাধ্যমে সুবিধাবঞ্চিত মানুষের জীবনে স্থায়ী পরিবর্তন আনা।')}</p></div>
+  <div class="stack"><h2>${t('Our mission', 'আমাদের লক্ষ্য')}</h2><p class="lead">${t('To make a lasting difference in underprivileged communities across Bangladesh and beyond, through education, food, winter clothing, healthcare, legal aid, emergency relief and community projects.', 'শিক্ষা, খাদ্য, শীতবস্ত্র, চিকিৎসা, আইনি সহায়তা, জরুরি ত্রাণ ও সামাজিক উদ্যোগের মাধ্যমে বাংলাদেশ ও সারা বিশ্বের সুবিধাবঞ্চিত মানুষের জীবনে স্থায়ী পরিবর্তন আনা।')}</p></div>
   <div class="stack"><h2>${t('Our vision', 'আমাদের স্বপ্ন')}</h2><p class="lead">${t('A future where everyone, whatever their background, can live with dignity, learn, stay healthy and build a better life for their family.', 'এমন এক ভবিষ্যৎ, যেখানে যেকোনো অবস্থার মানুষ মর্যাদা নিয়ে বাঁচতে, শিখতে, সুস্থ থাকতে এবং পরিবারের জন্য ভালো জীবন গড়তে পারে।')}</p></div>
 </div></section>
-<section class="band"><div class="wrap split">
-  <img class="portrait" src="images/founder.webp" width="640" height="640" loading="lazy" alt="${t('Montasir Mustafa, smiling, with arms folded', 'হাসিমুখে হাত ভাঁজ করে দাঁড়িয়ে মোনতাসির মোস্তফা')}">
-  <div class="stack">
-    <h2>${t('Montasir Mustafa', 'মোনতাসির মোস্তফা')}</h2>
-    <p>${t('Founder and Managing Director', 'প্রতিষ্ঠাতা ও ব্যবস্থাপনা পরিচালক')}</p>
-    <blockquote>${t('“We believe that real gratitude is expressed through action. By building a family foundation, we aim to ensure that privilege is shared, hardship is eased, and opportunities are opened for children and families who need them most.”', '“আমরা বিশ্বাস করি, সত্যিকারের কৃতজ্ঞতা প্রকাশ পায় কাজের মধ্য দিয়ে। এই পারিবারিক ফাউন্ডেশনের মাধ্যমে আমরা চাই সুযোগ-সুবিধা ভাগাভাগি হোক, কষ্ট কমুক, আর যাদের সবচেয়ে বেশি প্রয়োজন সেই শিশু ও পরিবারগুলোর জন্য সুযোগের দুয়ার খুলুক।”')}</blockquote>
-    <p>${t('Montasir sets the foundation’s direction and leads its work with partners and communities.', 'মোনতাসির ফাউন্ডেশনের দিকনির্দেশনা দেন এবং সহযোগী সংগঠন ও স্থানীয় মানুষের সঙ্গে কাজের নেতৃত্ব দেন।')}</p>
-  </div>
-</div></section>
-<section class="band leaf"><div class="wrap">
+<section class="band"><div class="wrap">
   <h2>${t('What we hold ourselves to', 'যে মূল্যবোধ আমরা মেনে চলি')}</h2>
   <dl class="values">
     ${[
@@ -217,17 +278,17 @@ ${needHelp(t, c)}
 
   'programs.html': (t, c) => ({
     title: t('Programs', 'কার্যক্রম'),
-    desc: t('What the foundation provides and who it is for: education, food, winter clothing, healthcare, emergency relief and community projects.', 'ফাউন্ডেশন কী দেয় এবং কাদের জন্য: শিক্ষা, খাদ্য, শীতবস্ত্র, চিকিৎসা, জরুরি ত্রাণ ও সামাজিক উদ্যোগ।'),
+    desc: t('What the foundation provides and who it is for: education, food, winter clothing, healthcare, law, emergency relief and community projects.', 'ফাউন্ডেশন কী দেয় এবং কাদের জন্য: শিক্ষা, খাদ্য, শীতবস্ত্র, চিকিৎসা, আইন, জরুরি ত্রাণ ও সামাজিক উদ্যোগ।'),
     body: `<div class="wrap" style="padding-block:clamp(3rem,6vw,5rem) 1.5rem">
-  <h1>${t('Six ways we help', 'ছয়ভাবে আমরা পাশে থাকি')}</h1>
+  <h1>${t('Seven ways a family can help', 'সাতভাবে আমরা পাশে থাকি')}</h1>
   <p class="lead measure" style="margin-top:1.2rem">${t('What each program provides, and who it is for.', 'কোন কার্যক্রমে কী দেওয়া হয়, আর তা কাদের জন্য।')}</p>
   <nav class="jump" aria-label="${t('Programs on this page', 'এই পাতার কার্যক্রম')}">${programs(t).map((p) => `<a href="#${p.id}">${p.name}</a>`).join('')}</nav>
 </div>
 ${programs(t).map((p) => `<section class="program" id="${p.id}">
-  <div class="cloth c-${p.cloth}" data-cloth>${cloth}${motif(p.art)}</div>
-  <div class="body stack"><h2>${p.title}</h2><p class="lead">${p.long}</p>
+  <div class="cloth c-${p.cloth}" data-cloth="scene">${cloth}${motif(p.art)}</div>
+  <div class="body stack"><p class="voice">${p.need}</p><h2>${p.title}</h2><p class="lead">${p.long}</p>
     <dl class="facts"><div><dt>${t('What we provide', 'আমরা যা দিই')}</dt><dd>${p.what}</dd></div><div><dt>${t('Who it is for', 'যাদের জন্য')}</dt><dd>${p.who}</dd></div></dl>
-    <p><a class="btn" href="${p.give ? `get-involved.html?program=${p.give}#donate` : 'partnerships.html'}">${p.cta}</a></p>
+    <p><a${p.give ? '' : ' class="btn"'} href="${p.give ? `get-involved.html?program=${p.give}#donate` : 'partnerships.html'}">${p.cta}</a></p>
     ${p.give ? `<p class="ask">${t('Need this help yourself?', 'এই সহায়তা আপনার দরকার?')} <a href="tel:${c.phoneIntl}">${t(`Call ${c.phone}`, `ফোন করুন ${c.phone}`)}</a> ${t('or', 'অথবা')} <a href="contact.html?subject=Need-Help#contact-form">${t('write to us', 'লিখে জানান')}</a></p>` : ''}
   </div>
 </section>`).join('\n')}
@@ -235,13 +296,22 @@ ${needHelp(t, c)}`,
   }),
 
   'get-involved.html': (t, c) => ({
-    title: t('Donate and get involved', 'দান করুন ও যুক্ত হোন'),
-    desc: t('Donate to the Mustafa Family Foundation by bKash or bank transfer, sponsor a student, or volunteer.', 'বিকাশ বা ব্যাংকের মাধ্যমে মোস্তফা ফ্যামিলি ফাউন্ডেশনে দান করুন, একজন শিক্ষার্থীর দায়িত্ব নিন, কিংবা স্বেচ্ছাসেবক হোন।'),
+    title: t('Take part', 'যুক্ত হোন'),
+    desc: t('Volunteer, sponsor a student, bring a project or donate to the Mustafa Family Foundation.', 'স্বেচ্ছাসেবক হোন, একজন শিক্ষার্থীর দায়িত্ব নিন, প্রকল্প নিয়ে আসুন, কিংবা মোস্তফা ফ্যামিলি ফাউন্ডেশনে দান করুন।'),
     body: `
+${title('blue', 'lotus', t('There is a place for you in this story', 'এই গল্পে আপনারও জায়গা আছে'), t('Give an afternoon, a skill, an idea or a donation. Every one of them reaches somebody’s family.', 'একটি বিকেল, একটি দক্ষতা, একটি ভাবনা বা একটি দান। প্রতিটিই পৌঁছায় কারও পরিবারে।'))}
+<section class="band"><div class="wrap">
+  <div class="ways" style="margin-top:0">
+    <div><h2 class="h3">${t('Sponsor a student', 'একজন শিক্ষার্থীর দায়িত্ব নিন')}</h2><p>${t('Cover one student’s tuition, books and uniform for a year.', 'একজন শিক্ষার্থীর এক বছরের টিউশন ফি, বই ও পোশাকের খরচ দিন।')}</p><a href="contact.html?subject=Scholarship-Sponsorship">${t('Ask about sponsorship', 'বিস্তারিত জানতে চাই')}</a></div>
+    <div><h2 class="h3">${t('Give for an anniversary', 'বিবাহবার্ষিকীতে দান')}</h2><p>${t('Donate in someone’s honour and make them a stitched card.', 'কারও সম্মানে দান করুন, সঙ্গে বানিয়ে দিন একটি নকশি কার্ড।')}</p><a href="gift.html">${t('Make a card', 'কার্ড বানান')}</a></div>
+    <div><h2 class="h3">${t('Volunteer', 'স্বেচ্ছাসেবক হোন')}</h2><p>${t('Help hand out winter clothing and food, or join a community survey.', 'শীতবস্ত্র ও খাবার বিতরণে হাত লাগান, কিংবা মাঠপর্যায়ের জরিপে অংশ নিন।')}</p><a href="contact.html?subject=Volunteer">${t('Offer your time', 'সময় দিতে চাই')}</a></div>
+    <div><h2 class="h3">${t('Partner with us', 'আমাদের সহযোগী হোন')}</h2><p>${t('NGOs, social enterprises and community groups can apply for funding or a joint project.', 'এনজিও, সামাজিক উদ্যোগ ও সংগঠন তহবিল বা যৌথ প্রকল্পের জন্য আবেদন করতে পারে।')}</p><a href="partnerships.html">${t('Send a proposal', 'প্রস্তাব পাঠান')}</a></div>
+  </div>
+</div></section>
 <section id="donate">
   <div class="cloth c-gold" data-cloth>${cloth}
     <div class="wrap bkash" style="padding-block:clamp(3rem,7vw,6rem)">
-      <div class="stack" data-flat="16"><h1>${t('Donate by bKash', 'বিকাশে দান করুন')}</h1><span class="number">${c.bkash}</span></div>
+      <div class="stack" data-flat="16"><h2>${t('Donate by bKash', 'বিকাশে দান করুন')}</h2><span class="number">${c.bkash}</span></div>
       <button class="btn" type="button" data-copy="${c.bkash}" data-flat="8">${t('Copy number', 'নম্বর কপি করুন')}</button>
     </div>
   </div>
@@ -268,16 +338,7 @@ ${needHelp(t, c)}`,
     </form>
   </div>
 </section>
-<section class="band leaf"><div class="wrap">
-  <h2>${t('Other ways to help', 'সহায়তার অন্যান্য উপায়')}</h2>
-  <div class="ways">
-    <div><h3>${t('Sponsor a student', 'একজন শিক্ষার্থীর দায়িত্ব নিন')}</h3><p>${t('Cover one student’s tuition, books and uniform for a year.', 'একজন শিক্ষার্থীর এক বছরের টিউশন ফি, বই ও পোশাকের খরচ দিন।')}</p><a href="contact.html?subject=Scholarship-Sponsorship">${t('Ask about sponsorship', 'বিস্তারিত জানতে চাই')}</a></div>
-    <div><h3>${t('Give for an anniversary', 'বিবাহবার্ষিকীতে দান')}</h3><p>${t('Donate in someone’s honour and make them a stitched card.', 'কারও সম্মানে দান করুন, সঙ্গে বানিয়ে দিন একটি নকশি কার্ড।')}</p><a href="gift.html">${t('Make a card', 'কার্ড বানান')}</a></div>
-    <div><h3>${t('Volunteer', 'স্বেচ্ছাসেবক হোন')}</h3><p>${t('Help hand out winter clothing and food, or join a community survey.', 'শীতবস্ত্র ও খাবার বিতরণে হাত লাগান, কিংবা মাঠপর্যায়ের জরিপে অংশ নিন।')}</p><a href="contact.html?subject=Volunteer">${t('Offer your time', 'সময় দিতে চাই')}</a></div>
-    <div><h3>${t('Partner with us', 'আমাদের সহযোগী হোন')}</h3><p>${t('NGOs, social enterprises and community groups can apply for funding or a joint project.', 'এনজিও, সামাজিক উদ্যোগ ও সংগঠন তহবিল বা যৌথ প্রকল্পের জন্য আবেদন করতে পারে।')}</p><a href="partnerships.html">${t('Send a proposal', 'প্রস্তাব পাঠান')}</a></div>
-  </div>
-</div></section>
-<section class="band"><div class="wrap split">
+<section class="band leaf"><div class="wrap split">
   <h2>${t('Questions people ask', 'সাধারণ জিজ্ঞাসা')}</h2>
   <div>${[
     [t('How is my donation used?', 'আমার দান কীভাবে ব্যয় হয়?'), t('All of it is spent on the programs: textbooks, food, blankets and medical bills. The founding family pays the administrative costs personally.', 'পুরোটাই খরচ হয় কার্যক্রমে: পাঠ্যবই, খাবার, কম্বল ও চিকিৎসা বিলে। প্রশাসনিক খরচ প্রতিষ্ঠাতা পরিবার নিজেরাই বহন করে।')],
@@ -321,7 +382,7 @@ ${needHelp(t, c)}`,
     body: `${title('blue', 'community', t('Bring us a project', 'আপনার প্রকল্পের কথা জানান'), t('NGOs, social enterprises, community groups and individuals can apply for funding, supplies, volunteers or a joint project.', 'এনজিও, সামাজিক উদ্যোগ, সংগঠন ও ব্যক্তি, সবাই তহবিল, সামগ্রী, স্বেচ্ছাসেবক বা যৌথ প্রকল্পের জন্য আবেদন করতে পারেন।'))}
 <section class="band"><div class="wrap split apply">
   <div class="stack measure"><h2>${t('Before you apply', 'আবেদনের আগে')}</h2>
-    <p>${t('Your project should fit one of our areas: education, food, healthcare, winter clothing, emergency relief or community development. You will need an outline of the work, who it will reach and what it will cost.', 'আপনার প্রকল্পটি আমাদের কোনো একটি ক্ষেত্রের সঙ্গে মিলতে হবে: শিক্ষা, খাদ্য, স্বাস্থ্য, শীতবস্ত্র, জরুরি ত্রাণ বা সামাজিক উন্নয়ন। কাজের রূপরেখা, কারা উপকৃত হবেন এবং কত খরচ হবে, এই তথ্যগুলো হাতে রাখুন।')}</p>
+    <p>${t('Your project should fit one of our areas: education, food, healthcare, law, winter clothing, emergency relief or community development. You will need an outline of the work, who it will reach and what it will cost.', 'আপনার প্রকল্পটি আমাদের কোনো একটি ক্ষেত্রের সঙ্গে মিলতে হবে: শিক্ষা, খাদ্য, স্বাস্থ্য, আইন, শীতবস্ত্র, জরুরি ত্রাণ বা সামাজিক উন্নয়ন। কাজের রূপরেখা, কারা উপকৃত হবেন এবং কত খরচ হবে, এই তথ্যগুলো হাতে রাখুন।')}</p>
     <p>${t('What you type is kept in this tab until you close it.', 'আপনি যা লিখবেন, ট্যাবটি বন্ধ না করা পর্যন্ত তা এখানে থাকবে।')}</p></div>
   <form class="form" id="partnership-form" data-form data-subject="${t('Partnership proposal', 'অংশীদারত্বের প্রস্তাব')}" action="mailto:${c.email}" method="post" enctype="text/plain" novalidate>
     <fieldset><legend>${t('About you', 'আপনার সম্পর্কে')}</legend>
@@ -330,7 +391,7 @@ ${needHelp(t, c)}`,
       ${field(t, { id: 'email', name: 'email', type: 'email', half: 1, auto: 'email', label: t('Email', 'ইমেইল'), err: t('Enter an email address, like name@example.org.', 'একটি ইমেইল ঠিকানা লিখুন, যেমন name@example.org।') })}
       ${field(t, { id: 'phone', name: 'phone', type: 'tel', half: 1, auto: 'tel', label: t('Phone', 'ফোন'), err: t('Enter a phone number we can reach you on.', 'যে নম্বরে আপনাকে পাওয়া যাবে তা লিখুন।') })}
       ${field(t, { id: 'org-type', name: 'organization_type', half: 1, label: t('Type of organisation', 'সংগঠনের ধরন'), err: t('Choose the type of organisation.', 'সংগঠনের ধরন বেছে নিন।'), options: [choose(t), ['NGO', t('Registered NGO', 'নিবন্ধিত এনজিও')], ['Social Enterprise', t('Social enterprise', 'সামাজিক উদ্যোগ')], ['Community Organization', t('Community group or club', 'সামাজিক সংগঠন বা ক্লাব')], ['Individual', t('Individual', 'ব্যক্তি')], ['Other', t('Other', 'অন্যান্য')]] })}
-      ${field(t, { id: 'location', name: 'location', half: 1, label: t('District where you work', 'যে জেলায় কাজ করেন'), err: t('Enter the district where you work.', 'কোন জেলায় কাজ করেন তা লিখুন।') })}
+      ${field(t, { id: 'location', name: 'location', half: 1, label: t('Where you work', 'যেখানে কাজ করেন'), err: t('Enter the district, city or country where you work.', 'কোন জেলা, শহর বা দেশে কাজ করেন তা লিখুন।') })}
       ${field(t, { id: 'website', name: 'website', required: false, mode: 'url', label: t('Website or social media page', 'ওয়েবসাইট বা সোশ্যাল মিডিয়া পেজ') })}
     </fieldset>
     <fieldset><legend>${t('About the project', 'প্রকল্প সম্পর্কে')}</legend>
@@ -352,7 +413,7 @@ ${needHelp(t, c)}`,
   'contact.html': (t, c) => ({
     title: t('Contact', 'যোগাযোগ'),
     desc: t('Email, call or write to the Mustafa Family Foundation in Chattogram, Bangladesh.', 'চট্টগ্রামের মোস্তফা ফ্যামিলি ফাউন্ডেশনে ইমেইল করুন, ফোন করুন বা লিখুন।'),
-    body: `${title('red', 'food', t('Talk to us', 'আমাদের সঙ্গে কথা বলুন'), t('Ask about a program or a donation, offer your time, or tell us about someone who needs help.', 'কোনো কার্যক্রম বা দান সম্পর্কে জানতে চান, সময় দিতে চান, কিংবা কারও সহায়তা দরকার? আমাদের জানান।'))}
+    body: `${title('red', 'food', t('Talk to us', 'আমাদের সঙ্গে কথা বলুন'), t('Ask a question, offer your time, or tell us about someone who needs help. You can write from anywhere.', 'কিছু জানতে চান, সময় দিতে চান, কিংবা কারও সহায়তা দরকার? যেখান থেকেই হোক, আমাদের লিখুন।'))}
 <section class="band"><div class="wrap split">
   <dl class="contact">
     <dt style="margin-top:0">${t('Phone', 'ফোন')}</dt><dd class="big"><a href="tel:${c.phoneIntl}">${c.phone}</a></dd>

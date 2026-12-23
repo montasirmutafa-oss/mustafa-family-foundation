@@ -16,6 +16,7 @@ node build.mjs
 | --- | --- |
 | Email, phone, bKash number, social links, form delivery | `src/config.mjs` |
 | bKash account name, registration number (shown once filled in) | `src/config.mjs` |
+| More paragraphs about the founder | `founderBio` in `src/config.mjs` |
 | Any wording, in either language | `src/pages.mjs`, where each line is `t('English', 'বাংলা')` |
 | Header, footer, page metadata | `build.mjs` |
 | Motifs | `src/motifs.mjs` |
@@ -52,3 +53,7 @@ The pattern is drawn from *nakshi kantha*, the quilts Bengali families sew from 
 `images/founder.webp` (and the cropped `founder-face.webp`) is `founder.png` with its orange backdrop changed to the brand gold. `images/share-*.jpg` are the previews shown when a link is shared.
 
 Fonts are Alata and Anek Bangla, both under the SIL Open Font License (see `fonts/`).
+
+## The story on the home page
+
+`js/tale.js` pins one cloth to the screen and re-sews it as the visitor scrolls. The words and pictures are ordinary HTML in `src/pages.mjs` (`beats`), so they still show in order without JavaScript or on a phone turned sideways. `plan` in `js/tale.js` sets how long each part lasts. The globe's land points come from Natural Earth (public domain).
