@@ -1,295 +1,188 @@
-/**
- * MUSTAFA FAMILY FOUNDATION - CORE JAVASCRIPT
- * Dynamic interactions, scroll animations, tabs, form validation, and notifications.
- */
+/* Menu, copy buttons and forms. Page text comes from data attributes so that
+   the same script serves the English and Bangla pages. */
+window.startPage = (query) => {
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const text = JSON.parse($('#ui-text').textContent);
+  const params = new URLSearchParams(query);
 
-document.addEventListener('DOMContentLoaded', () => {
-  initStickyHeader();
-  initMobileNav();
-  initActiveNavLink();
-  initScrollAnimations();
-  initAnimatedCounters();
-  initProgramTabs();
-  initAccordions();
-  initForms();
-  initBackToTop();
-});
-
-/* --- 1. STICKY HEADER --- */
-function initStickyHeader() {
-  const header = document.querySelector('.site-header');
-  if (!header) return;
-
-  const handleScroll = () => {
-    if (window.scrollY > 40) {
-      header.classList.add('scrolled');
-    } else {
-      header.classList.remove('scrolled');
-    }
+  /* Menu on small screens */
+  const menu = $('.menu'), nav = $('.nav');
+  const toggle = (open) => {
+    nav.classList.toggle('open', open);
+    menu.setAttribute('aria-expanded', open);
+    menu.textContent = open ? text.close : text.menu;
   };
-
-  window.addEventListener('scroll', handleScroll, { passive: true });
-  handleScroll();
-}
-
-/* --- 2. MOBILE NAVIGATION DRAWER --- */
-function initMobileNav() {
-  const toggleBtn = document.querySelector('.mobile-toggle');
-  const drawer = document.querySelector('.mobile-drawer');
-  const overlay = document.querySelector('.mobile-drawer-overlay');
-  const navLinks = document.querySelectorAll('.mobile-nav-link');
-
-  if (!toggleBtn || !drawer || !overlay) return;
-
-  const openDrawer = () => {
-    toggleBtn.classList.add('is-active');
-    drawer.classList.add('is-open');
-    overlay.classList.add('is-open');
-    document.body.style.overflow = 'hidden';
-    toggleBtn.setAttribute('aria-expanded', 'true');
-  };
-
-  const closeDrawer = () => {
-    toggleBtn.classList.remove('is-active');
-    drawer.classList.remove('is-open');
-    overlay.classList.remove('is-open');
-    document.body.style.overflow = '';
-    toggleBtn.setAttribute('aria-expanded', 'false');
-  };
-
-  toggleBtn.addEventListener('click', () => {
-    const isOpen = drawer.classList.contains('is-open');
-    if (isOpen) closeDrawer();
-    else openDrawer();
+  menu.addEventListener('click', () => toggle(!nav.classList.contains('open')));
+  nav.addEventListener('click', (e) => e.target.closest('a') && toggle(false));
+  $('.head').addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && nav.classList.contains('open')) { toggle(false); menu.focus(); }
   });
 
-  overlay.addEventListener('click', closeDrawer);
-  navLinks.forEach(link => link.addEventListener('click', closeDrawer));
+  /* The language link keeps your place on the page */
+  $('.lang').addEventListener('click', (e) => {
+    e.currentTarget.href = e.currentTarget.href.split(/[?#]/)[0] + location.search + location.hash;
+  });
 
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
-      closeDrawer();
+  /* Add a stitch for each anniversary since the page was built */
+  const years = $('.years');
+  if (years) {
+    const now = new Date();
+    const past = now.getMonth() > 8 || (now.getMonth() === 8 && now.getDate() >= 22);
+    const want = now.getFullYear() - 2023 - (past ? 0 : 1);
+    for (let n = $$('.since', years).length; n < want; n++) {
+      years.append(Object.assign(document.createElement('li'), { className: 'since' }));
     }
-  });
-}
-
-/* --- 3. ACTIVE NAV LINK HIGHLIGHTING --- */
-function initActiveNavLink() {
-  const currentPath = window.location.pathname.split('/').pop() || 'index.html';
-  const navLinks = document.querySelectorAll('.nav-link, .mobile-nav-link');
-
-  navLinks.forEach(link => {
-    const href = link.getAttribute('href');
-    if (href === currentPath || (currentPath === '' && href === 'index.html')) {
-      link.classList.add('active');
-    }
-  });
-}
-
-/* --- 4. SCROLL REVEAL ANIMATIONS --- */
-function initScrollAnimations() {
-  const animatedElements = document.querySelectorAll('.animate-on-scroll');
-  if (!animatedElements.length) return;
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('animated');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, {
-    threshold: 0.15,
-    rootMargin: '0px 0px -50px 0px'
-  });
-
-  animatedElements.forEach(el => observer.observe(el));
-}
-
-/* --- 5. ANIMATED COUNTERS --- */
-function initAnimatedCounters() {
-  const counters = document.querySelectorAll('.count-up');
-  if (!counters.length) return;
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const counter = entry.target;
-        const target = +counter.getAttribute('data-target');
-        const duration = 2000;
-        const stepTime = 30;
-        const steps = duration / stepTime;
-        const increment = target / steps;
-        let current = 0;
-
-        const timer = setInterval(() => {
-          current += increment;
-          if (current >= target) {
-            counter.textContent = target.toLocaleString();
-            clearInterval(timer);
-          } else {
-            counter.textContent = Math.ceil(current).toLocaleString();
-          }
-        }, stepTime);
-
-        observer.unobserve(counter);
-      }
-    });
-  }, { threshold: 0.5 });
-
-  counters.forEach(c => observer.observe(c));
-}
-
-/* --- 6. PROGRAM CATEGORY TABS --- */
-function initProgramTabs() {
-  const tabBtns = document.querySelectorAll('.tab-btn');
-  const programCards = document.querySelectorAll('.program-card-wrapper');
-
-  if (!tabBtns.length) return;
-
-  tabBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      tabBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      const category = btn.getAttribute('data-category');
-
-      programCards.forEach(card => {
-        const cardCategory = card.getAttribute('data-category');
-        if (category === 'all' || cardCategory === category) {
-          card.style.display = 'block';
-          setTimeout(() => card.style.opacity = '1', 50);
-        } else {
-          card.style.opacity = '0';
-          setTimeout(() => card.style.display = 'none', 200);
-        }
-      });
-    });
-  });
-}
-
-/* --- 7. ACCORDION FAQS --- */
-function initAccordions() {
-  const accordionHeaders = document.querySelectorAll('.accordion-header');
-
-  accordionHeaders.forEach(header => {
-    header.addEventListener('click', () => {
-      const accordionItem = header.parentElement;
-      const isActive = accordionItem.classList.contains('active');
-
-      // Close all accordion items
-      document.querySelectorAll('.accordion-item').forEach(item => {
-        item.classList.remove('active');
-        const btn = item.querySelector('.accordion-header');
-        if (btn) btn.setAttribute('aria-expanded', 'false');
-      });
-
-      // Toggle clicked item
-      if (!isActive) {
-        accordionItem.classList.add('active');
-        header.setAttribute('aria-expanded', 'true');
-      }
-    });
-  });
-}
-
-/* --- 8. FORM VALIDATION & INTEGRATION HOOKS --- */
-function initForms() {
-  const forms = document.querySelectorAll('form[data-validate="true"]');
-
-  forms.forEach(form => {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      let isValid = true;
-
-      // Validate required inputs
-      const requiredInputs = form.querySelectorAll('[required]');
-      requiredInputs.forEach(input => {
-        if (!input.value.trim() || (input.type === 'checkbox' && !input.checked)) {
-          isValid = false;
-          input.classList.add('is-invalid');
-        } else {
-          input.classList.remove('is-invalid');
-        }
-
-        // Email validation
-        if (input.type === 'email' && input.value.trim()) {
-          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-          if (!emailRegex.test(input.value.trim())) {
-            isValid = false;
-            input.classList.add('is-invalid');
-          }
-        }
-      });
-
-      if (isValid) {
-        const submitBtn = form.querySelector('button[type="submit"]');
-        const originalText = submitBtn.innerHTML;
-
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = '<span>Submitting...</span>';
-
-        /* 
-           ==================================================================
-           TODO: BACKEND / API INTEGRATION POINT
-           Connect to serverless endpoint, Formspree, Netlify Forms, etc.
-           ==================================================================
-        */
-        setTimeout(() => {
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = originalText;
-          form.reset();
-          showToast('Thank you! Your submission has been received successfully. We will be in touch soon.');
-        }, 1200);
-      } else {
-        showToast('Please fill in all required fields correctly before submitting.', 'error');
-      }
-    });
-
-    // Clear error state on typing
-    form.querySelectorAll('input, select, textarea').forEach(field => {
-      field.addEventListener('input', () => field.classList.remove('is-invalid'));
-    });
-  });
-}
-
-/* --- 9. TOAST NOTIFICATION SYSTEM --- */
-function showToast(message, type = 'success') {
-  let container = document.querySelector('.toast-container');
-  if (!container) {
-    container = document.createElement('div');
-    container.className = 'toast-container';
-    document.body.appendChild(container);
   }
 
-  const toast = document.createElement('div');
-  toast.className = `toast toast-${type}`;
-  toast.innerHTML = `
-    <span>${message}</span>
-    <button onclick="this.parentElement.remove()" style="background:none;border:none;color:#fff;cursor:pointer;font-weight:bold;">&times;</button>
-  `;
+  /* Copy buttons */
+  async function copy(value) {
+    try { await navigator.clipboard.writeText(value); return true; } catch { /* try the older way */ }
+    const was = document.activeElement;
+    const box = Object.assign(document.createElement('textarea'), { value, readOnly: true });
+    box.style.cssText = 'position:fixed;top:0;opacity:0';
+    document.body.append(box);
+    box.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch { /* reported by the caller */ }
+    box.remove();
+    was?.focus?.({ preventScroll: true });
+    return ok;
+  }
+  const say = (btn, ok) => {
+    btn.dataset.label ??= btn.textContent;
+    btn.textContent = ok ? text.copied : text.copyFailed;
+    clearTimeout(btn.timer);
+    btn.timer = setTimeout(() => (btn.textContent = btn.dataset.label), 2500);
+  };
+  $$('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+    const ok = await copy(b.dataset.copy);
+    say(b, ok);
+    const number = b.parentElement.querySelector('.number');
+    if (!ok && number) { getSelection().selectAllChildren(number); b.textContent = text.selected; }
+  }));
 
-  container.appendChild(toast);
+  /* Forms */
+  const valid = (f) => {
+    const v = f.type === 'checkbox' ? f.checked : f.value.trim();
+    if (f.required && !v) return false;
+    if (v && f.dataset.kind === 'amount') return /^[\d০-৯][\d০-৯,.\s]*$/.test(v);
+    if (v && f.type === 'email') return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    return true;
+  };
+  const mark = (f) => {
+    const ok = valid(f), err = $(`#${f.id}-err`);
+    if (ok) f.removeAttribute('aria-invalid'); else f.setAttribute('aria-invalid', 'true');
+    if (err) err.textContent = ok ? '' : err.dataset.msg;
+    return ok;
+  };
 
-  setTimeout(() => {
-    toast.remove();
-  }, 5000);
-}
+  $$('form[data-form]').forEach((form) => {
+    const fields = $$('input:not([type=hidden]), select, textarea', form);
+    const button = $('[type=submit]', form), box = $('.result', form);
+    const saveKey = `draft-${form.id}`;
 
-/* --- 10. BACK TO TOP BUTTON --- */
-function initBackToTop() {
-  const btn = document.querySelector('.back-to-top');
-  if (!btn) return;
+    // Links such as contact.html?subject=Volunteer choose an option in advance.
+    params.forEach((value, name) => {
+      const f = form.elements[name];
+      if (f?.tagName === 'SELECT' && [...f.options].some((o) => o.value === value)) f.value = value;
+      if (f?.tagName === 'INPUT' && name === 'honour') f.value = value.slice(0, 80);
+    });
 
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 400) {
-      btn.classList.add('visible');
-    } else {
-      btn.classList.remove('visible');
+    // Keep a long application if the page is reloaded. Cleared when the tab closes.
+    {
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(saveKey) || '{}');
+        fields.forEach((f) => { if (f.type !== 'checkbox' && saved[f.name] && !params.has(f.name)) f.value = saved[f.name]; });
+      } catch { /* storage can be blocked; the form still works */ }
+      form.addEventListener('input', () => {
+        try { sessionStorage.setItem(saveKey, JSON.stringify(Object.fromEntries(new FormData(form)))); } catch { /* as above */ }
+      });
     }
-  });
 
-  btn.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    fields.forEach((f) => f.addEventListener('input', () => f.hasAttribute('aria-invalid') && mark(f)));
+
+    const show = (html, bad) => {
+      box.innerHTML = html;
+      box.classList.toggle('bad', !!bad);
+      box.hidden = false;
+      box.focus();
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const wrong = fields.filter((f) => !mark(f));
+      // Either of these two will do, but one is needed.
+      const either = (form.dataset.either || '').split(' ').filter(Boolean).map((id) => $(`#${id}`));
+      if (either.length && either.every((f) => !f.value.trim())) {
+        const err = $(`#${either[0].id}-err`);
+        either[0].setAttribute('aria-invalid', 'true');
+        err.textContent = err.dataset.msg;
+        wrong.push(either[0]);
+        wrong.sort((a, b) => fields.indexOf(a) - fields.indexOf(b));
+      }
+      if (wrong.length) return wrong[0].focus();
+
+      const body = fields
+        .filter((f) => f.type !== 'checkbox' && f.value.trim())
+        .map((f) => {
+          const value = f.tagName === 'SELECT' ? f.selectedOptions[0].text : f.value.trim();
+          return `${f.dataset.label}: ${value}`;
+        }).join('\n\n');
+      const subject = form.dataset.subject;
+      const endpoint = document.body.dataset.endpoint, email = document.body.dataset.email;
+
+      if (endpoint) {
+        const label = button.textContent;
+        button.disabled = true; button.textContent = text.sending;
+        try {
+          const data = { ...Object.fromEntries(new FormData(form)), _subject: subject };
+          const r = await fetch(endpoint, {
+            method: 'POST', body: JSON.stringify(data),
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          });
+          if (!r.ok) throw new Error(r.status);
+          form.reset();
+          try { sessionStorage.removeItem(saveKey); } catch { /* storage blocked */ }
+          show(`<p><strong>${text.sent}</strong></p>`);
+          return;
+        } catch {
+          show(`<p>${text.sendFailed}</p>`, true);
+        } finally {
+          button.disabled = false; button.textContent = label;
+        }
+      } else {
+        show(`<p><strong>${text.ready}</strong></p>`);
+      }
+
+      // The message stays on the page, so it can be copied if no app opens.
+      const area = Object.assign(document.createElement('textarea'), { readOnly: true, value: body });
+      area.setAttribute('aria-label', text.yourMessage);
+      const row = Object.assign(document.createElement('div'), { className: 'actions' });
+      const add = (tag, props, onClick) => {
+        const el = Object.assign(document.createElement(tag), { className: 'btn', ...props });
+        el.addEventListener('click', onClick);
+        row.append(el);
+      };
+      const tip = Object.assign(document.createElement('p'), { className: 'hint' });
+      if (!endpoint) {
+        const { phone } = document.body.dataset;
+        if (body.length < 700) add('a', { href: `sms:${phone}?body=${encodeURIComponent(body)}`, textContent: text.bySms }, () => { tip.textContent = text.noApp; });
+        const link = (b) => `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(b)}`;
+        // Desktop systems cut off long links, so there a long message is copied for pasting.
+        const long = link(body).length > (matchMedia('(pointer: coarse)').matches ? 12000 : 1900);
+        add('a', { href: link(long ? '' : body), textContent: text.byEmail }, () => {
+          tip.textContent = text.noApp;
+          if (long) copy(body).then((ok) => { if (ok) tip.textContent = text.pasteIt; });
+        });
+      }
+      add('button', { type: 'button', textContent: text.copyMessage }, async (ev) => {
+        const btn = ev.currentTarget, ok = await copy(body);
+        if (!ok) area.select();
+        say(btn, ok);
+      });
+      box.append(area, row, tip);
+    });
   });
-}
+};
+if (!document.documentElement.dataset.hosted) window.startPage(location.search);

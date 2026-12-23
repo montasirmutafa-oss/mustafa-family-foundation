@@ -1,354 +1,134 @@
 <!DOCTYPE html>
+<!-- Built by build.mjs. Edit src/pages.mjs or src/config.mjs, not this file. -->
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mustafa Family Foundation | Creating Lasting Change</title>
-  <meta name="description" content="Mustafa Family Foundation is a family-led nonprofit organization committed to creating positive and lasting impact through education, food assistance, winter support, healthcare, and community initiatives.">
-  <meta name="keywords" content="Mustafa Family Foundation, Montasir Mustafa, Bangladesh NGO, charity, non-profit, educational scholarships, food assistance, healthcare aid">
-  
-  <!-- Open Graph / Social Metadata -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://mustafafamilyfoundation.com/">
-  <meta property="og:title" content="Mustafa Family Foundation | Creating Opportunities. Changing Lives.">
-  <meta property="og:description" content="Family-led humanitarian foundation dedicated to education, healthcare, food security, and community empowerment.">
-  <meta property="og:image" content="images/logo.png">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  
-  <!-- CSS Stylesheet -->
-  <link rel="stylesheet" href="css/style.css">
-
-  <!-- JSON-LD Structured Data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "NGO",
-    "name": "Mustafa Family Foundation",
-    "url": "https://mustafafamilyfoundation.com",
-    "logo": "https://mustafafamilyfoundation.com/images/logo.png",
-    "foundingDate": "2023-09-22",
-    "founder": {
-      "@type": "Person",
-      "name": "Montasir Mustafa"
-    },
-    "description": "Non-profit family-led foundation providing education, food assistance, healthcare, winter support, and humanitarian aid."
-  }
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mustafa Family Foundation: help for families in Bangladesh</title>
+<meta name="description" content="A family-run nonprofit in Chattogram helping families in Bangladesh with school costs, food, winter clothing, medical bills and emergency relief.">
+<link rel="canonical" href="https://mustafafamilyfoundation.com/">
+<link rel="alternate" hreflang="en" href="https://mustafafamilyfoundation.com/">
+<link rel="alternate" hreflang="bn" href="https://mustafafamilyfoundation.com/bn/">
+<link rel="alternate" hreflang="x-default" href="https://mustafafamilyfoundation.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mustafa Family Foundation">
+<meta property="og:url" content="https://mustafafamilyfoundation.com/">
+<meta property="og:title" content="Mustafa Family Foundation: help for families in Bangladesh">
+<meta property="og:description" content="A family-run nonprofit in Chattogram helping families in Bangladesh with school costs, food, winter clothing, medical bills and emergency relief.">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://mustafafamilyfoundation.com/images/share-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#112a12">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/alata.woff2">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"NGO","name":"Mustafa Family Foundation","alternateName":"মোস্তফা ফ্যামিলি ফাউন্ডেশন","url":"https://mustafafamilyfoundation.com","logo":"https://mustafafamilyfoundation.com/images/logo.png","foundingDate":"2023-09-22","founder":{"@type":"Person","name":"Montasir Mustafa"},"email":"mustafafamilyfoundation@gmail.com","telephone":"+8801701256639","address":{"@type":"PostalAddress","addressLocality":"Chattogram","addressCountry":"BD"}}</script>
 </head>
-<body>
-
-  <!-- Skip to main content link for accessibility -->
-  <a href="#main-content" class="skip-to-content">Skip to main content</a>
-
-  <!-- ==================== HEADER / NAVIGATION ==================== -->
-  <header class="site-header" id="site-header">
-    <div class="container header-container">
-      <a href="index.html" class="brand-logo" aria-label="Mustafa Family Foundation Homepage">
-        <!-- REPLACE: logo.png with final logo graphic asset if updated -->
-        <img src="images/logo.png" alt="Mustafa Family Foundation Logo" id="header-logo">
-        <div class="brand-text">
-          <span class="brand-name">MUSTAFA FAMILY</span>
-          <span class="brand-sub">FOUNDATION</span>
-        </div>
-      </a>
-
-      <!-- Desktop Menu -->
-      <nav aria-label="Main Navigation">
-        <ul class="nav-menu">
-          <li><a href="index.html" class="nav-link active">Home</a></li>
-          <li><a href="about.html" class="nav-link">About Us</a></li>
-          <li><a href="programs.html" class="nav-link">Our Programs</a></li>
-          <li><a href="get-involved.html" class="nav-link">Get Involved</a></li>
-          <li><a href="partnerships.html" class="nav-link">Partnerships</a></li>
-          <li><a href="contact.html" class="nav-link">Contact</a></li>
-          <li><a href="get-involved.html" class="btn nav-cta-btn">Donate</a></li>
-        </ul>
-      </nav>
-
-      <!-- Mobile Hamburger Toggle -->
-      <button class="mobile-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+<body data-email="mustafafamilyfoundation@gmail.com" data-phone="+8801701256639" data-endpoint="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="head"><div class="wrap">
+  <a class="brand" href="index.html"><svg class="mark" viewBox="0 0 775 669" aria-hidden="true"><path d="M0 669L138 0H149L334 358L387 483L444 355L622 0H632L775 669H676L588 263L553 355L390 669H384L224 355L181 263L101 669Z"/></svg><span>Mustafa Family<br>Foundation</span></a>
+  <a class="lang" lang="bn" hreflang="bn" href="bn/index.html">বাংলা</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="about.html">About</a>
+    <a href="programs.html">Programs</a>
+    <a href="get-involved.html">Get involved</a>
+    <a href="gift.html">Anniversary card</a>
+    <a href="partnerships.html">Partnerships</a>
+    <a href="contact.html">Contact</a>
+    <a class="btn gold" href="get-involved.html#donate">Donate</a>
+  </nav>
+</div></header>
+<main id="main" tabindex="-1">
+<section class="hero cloth c-forest on-dark" data-cloth="intro"><canvas aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="text stack" data-flat="18">
+      <h1>Help for families in Bangladesh, begun as an anniversary gift</h1>
+      <p class="lead measure">In 2023 Montasir Mustafa marked his parents’ 23rd wedding anniversary by starting a foundation. It helps with school, food, warm clothing, medical bills and emergency relief.</p>
+      <div class="actions"><a class="btn gold" href="get-involved.html#donate">Donate</a><a href="#need-help">I need help</a></div>
     </div>
-  </header>
+    <svg class="motif" viewBox="0 0 120 120" aria-hidden="true" data-seed ><g transform="rotate(0 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(15.652173913043478 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(31.304347826086957 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(46.95652173913044 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(62.608695652173914 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(78.26086956521739 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(93.91304347826087 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(109.56521739130434 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(125.21739130434783 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(140.8695652173913 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(156.52173913043478 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(172.17391304347825 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(187.82608695652175 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(203.47826086956522 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(219.1304347826087 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(234.7826086956522 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(250.43478260869566 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(266.0869565217391 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(281.7391304347826 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(297.39130434782606 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(313.04347826086956 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(328.69565217391306 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(344.3478260869565 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(0 60 60)"><path class="p f-white" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/><path class="s t-red" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/></g><g transform="rotate(30 60 60)"><path class="p f-white" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/><path class="s t-red" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/></g><g transform="rotate(60 60 60)"><path class="p f-white" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/><path class="s t-red" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/></g><g transform="rotate(90 60 60)"><path class="p f-white" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/><path class="s t-red" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/></g><g transform="rotate(120 60 60)"><path class="p f-white" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/><path class="s t-red" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/></g><g transform="rotate(150 60 60)"><path class="p f-white" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/><path class="s t-red" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/></g><g transform="rotate(180 60 60)"><path class="p f-white" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/><path class="s t-red" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/></g><g transform="rotate(210 60 60)"><path class="p f-white" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/><path class="s t-red" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/></g><g transform="rotate(240 60 60)"><path class="p f-white" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/><path class="s t-red" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/></g><g transform="rotate(270 60 60)"><path class="p f-white" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/><path class="s t-red" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/></g><g transform="rotate(300 60 60)"><path class="p f-white" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/><path class="s t-red" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/></g><g transform="rotate(330 60 60)"><path class="p f-white" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/><path class="s t-red" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/></g><path class="p f-gold" d="M60 43A17 17 0 1 1 59.9 43Z"/><path class="s t-red" d="M60 43A17 17 0 1 1 59.9 43Z"/></svg>
+  </div>
+</section>
 
-  <!-- Mobile Drawer Menu -->
-  <div class="mobile-drawer-overlay" id="drawer-overlay"></div>
-  <div class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation">
-    <div class="mobile-drawer-header">
-      <div class="brand-name" style="color:var(--gold);">MUSTAFA FAMILY FOUNDATION</div>
-    </div>
-    <ul class="mobile-nav-menu">
-      <li><a href="index.html" class="mobile-nav-link active">Home</a></li>
-      <li><a href="about.html" class="mobile-nav-link">About Us</a></li>
-      <li><a href="programs.html" class="mobile-nav-link">Our Programs</a></li>
-      <li><a href="get-involved.html" class="mobile-nav-link">Get Involved</a></li>
-      <li><a href="partnerships.html" class="mobile-nav-link">Partnerships</a></li>
-      <li><a href="contact.html" class="mobile-nav-link">Contact</a></li>
-    </ul>
-    <div class="mobile-drawer-footer">
-      <a href="get-involved.html" class="btn btn-primary style-full" style="width:100%;">Donate Now</a>
+<section class="pay leaf" aria-labelledby="give">
+  <div class="cloth c-gold" data-cloth><canvas aria-hidden="true"></canvas>
+    <div data-flat="16"><h2 id="give" class="lead" style="font-family:var(--text);font-weight:600">Donate by bKash</h2><span class="number">01701256639</span></div>
+    <button class="btn" type="button" data-copy="01701256639" data-flat="8">Copy number</button>
+  </div>
+  <div class="stack" style="align-self:center">
+    <p class="lead">All of it goes to the programs. The founding family pays the running costs.</p>
+    <div class="vouch">
+  <img src="images/founder-face.webp" width="320" height="320" alt="">
+  <div><p><strong>Montasir Mustafa</strong><br>Founder and Managing Director</p>
+  <p>This is also our phone number. If you would like to check before you give, <a href="tel:+8801701256639">call 01701256639</a> and ask.</p></div>
+</div>
+    <p><a href="get-involved.html#donate">How to donate, step by step</a></p>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="work">
+  <div class="wrap intro">
+    <h2 id="work">Where the help goes</h2>
+    <p class="lead">Some of it is needed tonight: a meal, a blanket, a hospital bill. Some of it takes years, like seeing a student through school.</p>
+  </div>
+  <div class="quilt">
+    <a class="patch cloth c-gold" data-cloth href="programs.html#education"><canvas aria-hidden="true"></canvas><svg class="motif" viewBox="0 0 120 120" aria-hidden="true" data-seed ><path class="p f-red" d="M60 40C48 29 28 27 12 33V91C28 85 48 87 60 98C72 87 92 85 108 91V33C92 27 72 29 60 40Z"/><path class="s t-gold" d="M60 40C48 29 28 27 12 33V91C28 85 48 87 60 98C72 87 92 85 108 91V33C92 27 72 29 60 40Z"/><path class="p f-white" d="M60 34C48 23 30 21 17 26V82C30 77 48 79 60 90Z"/><path class="s t-red" d="M60 34C48 23 30 21 17 26V82C30 77 48 79 60 90Z"/><path class="p f-white" d="M60 34C72 23 90 21 103 26V82C90 77 72 79 60 90Z"/><path class="s t-red" d="M60 34C72 23 90 21 103 26V82C90 77 72 79 60 90Z"/><path class="s l t-forest" d="M27 40Q40 37 51 44M27 52Q40 49 51 56M27 64Q40 61 51 68"/><path class="s l t-forest" d="M93 40Q80 37 69 44M93 52Q80 49 69 56M93 64Q80 61 69 68"/></svg><div class="patch-text" data-flat="10"><h3>School support and scholarships</h3><p>Tuition, exam fees, books and uniforms that keep students in school.</p></div></a>
+    <a class="patch cloth c-red" data-cloth href="programs.html#food-assistance"><canvas aria-hidden="true"></canvas><svg class="motif" viewBox="0 0 120 120" aria-hidden="true" data-seed ><path class="p f-white" d="M24 62C28 42 44 32 60 32S92 42 96 62Z"/><path class="s t-forest" d="M24 62C28 42 44 32 60 32S92 42 96 62Z"/><path class="s l t-red" d="M44 50l5-3M58 42l5 2M72 50l5-2M56 55l6-1M35 57l4-3M82 57l5 1"/><path class="p f-gold" d="M14 62H106C103 88 84 102 60 102S17 88 14 62Z"/><path class="s t-red" d="M14 62H106C103 88 84 102 60 102S17 88 14 62Z"/><path class="s l t-red" d="M28 76Q60 86 92 76"/><path class="s l t-white" d="M44 24q-5-6 0-12M60 22q-5-6 0-12M76 24q-5-6 0-12"/></svg><div class="patch-text" data-flat="10"><h3>Food assistance</h3><p>Ration packs of staple food for families who are running short.</p></div></a>
+    <a class="patch cloth c-leaf" data-cloth href="programs.html#winter-support"><canvas aria-hidden="true"></canvas><svg class="motif" viewBox="0 0 120 120" aria-hidden="true" data-seed ><path class="p f-red" d="M20 20H100V94H20Z"/><path class="s t-gold" d="M20 20H100V94H20Z"/><path class="p f-white" d="M60 28L88 57L60 86L32 57Z"/><path class="s t-forest" d="M60 28L88 57L60 86L32 57Z"/><path class="p f-gold" d="M60 43L74 57L60 71L46 57Z"/><path class="s t-red" d="M60 43L74 57L60 71L46 57Z"/><path class="s l t-white" d="M27 34L36 27M27 80L36 87M93 34L84 27M93 80L84 87"/><path class="s l t-gold" d="M24 100V110M34 100V110M44 100V110M54 100V110M66 100V110M76 100V110M86 100V110M96 100V110"/></svg><div class="patch-text" data-flat="10"><h3>Winter clothing and blankets</h3><p>Blankets, jackets and sweaters for people facing the cold without them.</p></div></a>
+    <a class="patch cloth c-blue" data-cloth href="programs.html#healthcare"><canvas aria-hidden="true"></canvas><svg class="motif" viewBox="0 0 120 120" aria-hidden="true" data-seed ><g transform="rotate(0 60 60)"><path class="p f-white" d="M60 48C46 34 48 18 60 9C72 18 74 34 60 48Z"/><path class="s t-red" d="M60 48C46 34 48 18 60 9C72 18 74 34 60 48Z"/></g><g transform="rotate(45 60 60)"><path class="p f-white" d="M60 48C46 34 48 18 60 9C72 18 74 34 60 48Z"/><path class="s t-red" d="M60 48C46 34 48 18 60 9C72 18 74 34 60 48Z"/></g><g transform="rotate(90 60 60)"><path class="p f-white" d="M60 48C46 34 48 18 60 9C72 18 74 34 60 48Z"/><path class="s t-red" d="M60 48C46 34 48 18 60 9C72 18 74 34 60 48Z"/></g><g transform="rotate(135 60 60)"><path class="p f-white" d="M60 48C46 34 48 18 60 9C72 18 74 34 60 48Z"/><path class="s t-red" d="M60 48C46 34 48 18 60 9C72 18 74 34 60 48Z"/></g><g transform="rotate(180 60 60)"><path class="p f-white" d="M60 48C46 34 48 18 60 9C72 18 74 34 60 48Z"/><path class="s t-red" d="M60 48C46 34 48 18 60 9C72 18 74 34 60 48Z"/></g><g transform="rotate(225 60 60)"><path class="p f-white" d="M60 48C46 34 48 18 60 9C72 18 74 34 60 48Z"/><path class="s t-red" d="M60 48C46 34 48 18 60 9C72 18 74 34 60 48Z"/></g><g transform="rotate(270 60 60)"><path class="p f-white" d="M60 48C46 34 48 18 60 9C72 18 74 34 60 48Z"/><path class="s t-red" d="M60 48C46 34 48 18 60 9C72 18 74 34 60 48Z"/></g><g transform="rotate(315 60 60)"><path class="p f-white" d="M60 48C46 34 48 18 60 9C72 18 74 34 60 48Z"/><path class="s t-red" d="M60 48C46 34 48 18 60 9C72 18 74 34 60 48Z"/></g><path class="p f-gold" d="M60 36A24 24 0 1 1 59.9 36Z"/><path class="s t-red" d="M60 36A24 24 0 1 1 59.9 36Z"/><path class="f-forest" d="M55 46H65V55H74V65H65V74H55V65H46V55H55Z"/></svg><div class="patch-text" data-flat="10"><h3>Medical bills and medicine</h3><p>Help with urgent treatment, tests and prescriptions.</p></div></a>
+    <a class="patch cloth c-forest" data-cloth href="programs.html#humanitarian"><canvas aria-hidden="true"></canvas><svg class="motif" viewBox="0 0 120 120" aria-hidden="true" data-seed ><path class="p f-red" d="M60 14V54H90C88 34 76 20 60 14Z"/><path class="s t-gold" d="M60 14V54H90C88 34 76 20 60 14Z"/><path class="s l t-white" d="M56 12V56"/><path class="p f-white" d="M30 74C30 48 74 48 74 74Z"/><path class="s t-red" d="M30 74C30 48 74 48 74 74Z"/><path class="s l t-forest" d="M42 70V60M52 70V56M62 70V60"/><path class="p f-gold" d="M6 62C22 78 94 80 114 58C110 86 90 95 60 95S14 88 6 62Z"/><path class="s t-red" d="M6 62C22 78 94 80 114 58C110 86 90 95 60 95S14 88 6 62Z"/><path class="s l t-white" d="M8 104q8-6 16 0t16 0t16 0t16 0t16 0t16 0M20 113q8-6 16 0t16 0t16 0t16 0t16 0"/></svg><div class="patch-text" data-flat="10"><h3>Emergency relief</h3><p>Clean water, hygiene kits and shelter after floods and storms.</p></div></a>
+    <a class="patch cloth c-gold" data-cloth href="programs.html#community"><canvas aria-hidden="true"></canvas><svg class="motif" viewBox="0 0 120 120" aria-hidden="true" data-seed ><path class="p f-red" d="M60 30C44 14 24 18 10 40L18 44C28 30 42 26 56 38Z"/><path class="s t-gold" d="M60 30C44 14 24 18 10 40L18 44C28 30 42 26 56 38Z"/><path class="p f-white" d="M52 46H72V98H52Z"/><path class="s t-forest" d="M52 46H72V98H52Z"/><path class="p f-white" d="M46 32H78V46H46Z"/><path class="s t-red" d="M46 32H78V46H46Z"/><path class="p f-white" d="M72 56H90C98 56 101 62 101 71H89C89 68 87 67 84 67H72Z"/><path class="s t-red" d="M72 56H90C98 56 101 62 101 71H89C89 68 87 67 84 67H72Z"/><path class="p f-blue" d="M95 78C100 85 102 88 102 91A7 7 0 0 1 88 91C88 88 90 85 95 78Z"/><path class="s t-white" d="M95 78C100 85 102 88 102 91A7 7 0 0 1 88 91C88 88 90 85 95 78Z"/><path class="p f-red" d="M36 98H92V108H36Z"/><path class="s t-gold" d="M36 98H92V108H36Z"/></svg><div class="patch-text" data-flat="10"><h3>Community projects</h3><p>Tube wells and skills workshops, built with local partners.</p></div></a>
+  </div>
+</section>
+
+<section class="need" id="need-help"><div class="wrap split">
+  <div class="stack"><h2>Do you need help?</h2>
+    <p class="lead">Call us, or ask someone to call for you.</p>
+    <div class="actions"><a class="btn call" href="tel:+8801701256639">Call 01701256639</a><a href="contact.html?subject=Need-Help#contact-form">Write to us instead</a></div></div>
+  <div class="stack"><p>It helps to have these ready:</p>
+    <ul class="ready"><li>who needs help, and where they are</li><li>what has happened and what is needed</li><li>a phone number we can call back</li></ul>
+    <p>We can’t help in every case. If someone’s life is in danger, call <a href="tel:999">999</a> first.</p></div>
+</div></section>
+
+<section class="wrap band" aria-labelledby="story">
+  <div class="split">
+    <h2 id="story">Twenty-three years, then a gift</h2>
+    <div class="stack">
+      <p class="lead">Didarul Mustafa and Rokshan Ara Begum reached their 23rd wedding anniversary on 22 September 2023. Instead of a party, the family started something that would last longer than an evening.</p>
+      <p><a href="about.html#founding-story">Read the founding story</a></p>
     </div>
   </div>
+  <ol class="years" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li class="gift"><svg class="motif" viewBox="0 0 120 120" aria-hidden="true" data-seed ><g transform="rotate(0 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(15.652173913043478 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(31.304347826086957 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(46.95652173913044 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(62.608695652173914 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(78.26086956521739 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(93.91304347826087 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(109.56521739130434 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(125.21739130434783 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(140.8695652173913 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(156.52173913043478 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(172.17391304347825 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(187.82608695652175 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(203.47826086956522 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(219.1304347826087 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(234.7826086956522 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(250.43478260869566 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(266.0869565217391 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(281.7391304347826 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(297.39130434782606 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(313.04347826086956 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(328.69565217391306 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(344.3478260869565 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(0 60 60)"><path class="p f-white" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/><path class="s t-red" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/></g><g transform="rotate(30 60 60)"><path class="p f-white" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/><path class="s t-red" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/></g><g transform="rotate(60 60 60)"><path class="p f-white" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/><path class="s t-red" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/></g><g transform="rotate(90 60 60)"><path class="p f-white" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/><path class="s t-red" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/></g><g transform="rotate(120 60 60)"><path class="p f-white" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/><path class="s t-red" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/></g><g transform="rotate(150 60 60)"><path class="p f-white" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/><path class="s t-red" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/></g><g transform="rotate(180 60 60)"><path class="p f-white" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/><path class="s t-red" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/></g><g transform="rotate(210 60 60)"><path class="p f-white" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/><path class="s t-red" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/></g><g transform="rotate(240 60 60)"><path class="p f-white" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/><path class="s t-red" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/></g><g transform="rotate(270 60 60)"><path class="p f-white" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/><path class="s t-red" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/></g><g transform="rotate(300 60 60)"><path class="p f-white" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/><path class="s t-red" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/></g><g transform="rotate(330 60 60)"><path class="p f-white" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/><path class="s t-red" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/></g><path class="p f-gold" d="M60 43A17 17 0 1 1 59.9 43Z"/><path class="s t-red" d="M60 43A17 17 0 1 1 59.9 43Z"/></svg></li><li class="since"></li><li class="since"></li><li class="since"></li></ol>
+  <div class="years-key"><p>One stitch for each of 23 years of marriage</p><p>One for each year of the foundation</p></div>
+</section>
 
-  <main id="main-content">
-    <!-- ==================== HERO SECTION ==================== -->
-    <section class="hero" aria-label="Hero Banner">
-      <!-- REPLACE: hero background image -->
-      <img src="images/hero-bg.svg" alt="Mustafa Family Foundation Community Support" class="hero-bg">
-      <div class="hero-overlay"></div>
-      <div class="container hero-content">
-        <div class="eyebrow animate-on-scroll">Mustafa Family Foundation</div>
-        <h1 class="hero-title animate-on-scroll">Creating Opportunities. Changing Lives. Building a Better Future.</h1>
-        <p class="hero-subtitle animate-on-scroll">
-          The Mustafa Family Foundation works to create positive and lasting impact for underprivileged communities across Bangladesh and beyond through education, food security, winter relief, medical aid, and sustainable social programs.
-        </p>
-        <div class="hero-actions animate-on-scroll">
-          <a href="get-involved.html" class="btn btn-primary btn-arrow">Donate &amp; Support <span>&rarr;</span></a>
-          <a href="programs.html" class="btn btn-outline-white">Explore Our Programs</a>
-        </div>
-      </div>
-    </section>
+<section class="gift cloth c-blue on-dark" data-cloth><canvas aria-hidden="true"></canvas><div class="wrap">
+  <div class="stack" data-flat="16"><h2>Celebrating an anniversary?</h2><p class="lead">Stitch a card with a petal for every year, and give in their honour.</p><p><a class="btn gold" href="gift.html">Make a card</a></p></div>
+  <svg class="motif" viewBox="0 0 120 120" aria-hidden="true" data-seed ><g transform="rotate(0 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(15.652173913043478 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(31.304347826086957 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(46.95652173913044 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(62.608695652173914 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(78.26086956521739 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(93.91304347826087 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(109.56521739130434 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(125.21739130434783 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(140.8695652173913 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(156.52173913043478 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(172.17391304347825 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(187.82608695652175 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(203.47826086956522 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(219.1304347826087 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(234.7826086956522 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(250.43478260869566 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(266.0869565217391 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(281.7391304347826 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(297.39130434782606 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(313.04347826086956 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(328.69565217391306 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(344.3478260869565 60 60)"><path class="p f-red" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/><path class="s t-gold" d="M60 30C54 20 55 9 60 3C65 9 66 20 60 30Z"/></g><g transform="rotate(0 60 60)"><path class="p f-white" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/><path class="s t-red" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/></g><g transform="rotate(30 60 60)"><path class="p f-white" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/><path class="s t-red" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/></g><g transform="rotate(60 60 60)"><path class="p f-white" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/><path class="s t-red" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/></g><g transform="rotate(90 60 60)"><path class="p f-white" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/><path class="s t-red" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/></g><g transform="rotate(120 60 60)"><path class="p f-white" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/><path class="s t-red" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/></g><g transform="rotate(150 60 60)"><path class="p f-white" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/><path class="s t-red" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/></g><g transform="rotate(180 60 60)"><path class="p f-white" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/><path class="s t-red" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/></g><g transform="rotate(210 60 60)"><path class="p f-white" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/><path class="s t-red" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/></g><g transform="rotate(240 60 60)"><path class="p f-white" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/><path class="s t-red" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/></g><g transform="rotate(270 60 60)"><path class="p f-white" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/><path class="s t-red" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/></g><g transform="rotate(300 60 60)"><path class="p f-white" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/><path class="s t-red" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/></g><g transform="rotate(330 60 60)"><path class="p f-white" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/><path class="s t-red" d="M60 44C51 34 53 23 60 17C67 23 69 34 60 44Z"/></g><path class="p f-gold" d="M60 43A17 17 0 1 1 59.9 43Z"/><path class="s t-red" d="M60 43A17 17 0 1 1 59.9 43Z"/></svg>
+</div></section>
 
-    <!-- ==================== IMPACT INTRODUCTION (WHY WE EXIST) ==================== -->
-    <section class="section section-light" aria-labelledby="why-we-exist-heading">
-      <div class="container">
-        <div class="split-grid">
-          <div class="animate-on-scroll">
-            <div class="eyebrow eyebrow-dark">Why We Exist</div>
-            <h2 id="why-we-exist-heading" style="margin-bottom:20px;">Dignity &amp; Hope for Every Community</h2>
-            <p class="lead-text" style="margin-bottom:20px;">
-              At the Mustafa Family Foundation, we hold a steadfast belief: every individual deserves access to basic necessities, quality education, healthcare, dignity, and the opportunity to build a better future.
-            </p>
-            <p style="color:var(--text-muted); margin-bottom:28px;">
-              Founded as a family initiative, our mission transcends traditional charity. We work directly alongside local leaders, families, and grassroots initiatives to deliver practical, compassionate, and transparent humanitarian aid where it is needed most.
-            </p>
-            <a href="about.html" class="btn btn-secondary btn-arrow">Our Mission &amp; Values <span>&rarr;</span></a>
-          </div>
-
-          <div class="split-image-wrapper gold-accent-border animate-on-scroll">
-            <!-- REPLACE: why we exist section image -->
-            <img src="images/community.svg" alt="Mustafa Family Foundation Community Initiative">
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== FOUNDING STORY PREVIEW ==================== -->
-    <section class="section section-dark" aria-labelledby="founding-story-heading">
-      <div class="container">
-        <div class="split-grid">
-          <div class="split-image-wrapper animate-on-scroll">
-            <!-- REPLACE: anniversary timeline graphic or family story image -->
-            <img src="images/anniversary.svg" alt="Didarul Mustafa and Rokshan Ara Begum 23rd Wedding Anniversary Tribute">
-          </div>
-
-          <div class="animate-on-scroll">
-            <div class="eyebrow">Our Origins</div>
-            <h2 id="founding-story-heading" style="color:var(--surface-white); margin-bottom:20px;">A Family Commitment to Giving Back</h2>
-            <p style="color:rgba(255,255,255,0.85); font-size:1.05rem; margin-bottom:28px;">
-              The Mustafa Family Foundation was established on <strong>22 September 2023</strong> by <strong>Montasir Mustafa</strong> to commemorate the <strong>23rd wedding anniversary of Didarul Mustafa and Rokshan Ara Begum</strong>.
-            </p>
-            
-            <div class="timeline">
-              <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-date">23rd Wedding Anniversary</div>
-                <div class="timeline-title">Honoring Family Legacy</div>
-                <div class="timeline-desc">Transforming a personal milestone into a permanent legacy of compassion and service.</div>
-              </div>
-              <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-date">22 September 2023</div>
-                <div class="timeline-title">Foundation Established</div>
-                <div class="timeline-desc">Formal launch of the family initiative to empower underprivileged communities.</div>
-              </div>
-              <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-date">Sustainable Impact</div>
-                <div class="timeline-title">Expanding Our Horizon</div>
-                <div class="timeline-desc">Building transparent partnerships for education, food security, healthcare, and seasonal relief.</div>
-              </div>
-            </div>
-
-            <a href="about.html#founding-story" class="btn btn-outline-gold">Read Full Founding Story</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== PROGRAMS PREVIEW ==================== -->
-    <section class="section section-light" aria-labelledby="programs-preview-heading">
-      <div class="container">
-        <div class="section-header text-center animate-on-scroll">
-          <div class="eyebrow eyebrow-dark">Our Initiatives</div>
-          <h2 id="programs-preview-heading">Where We Make a Difference</h2>
-          <p class="lead-text">Targeted humanitarian programs designed to create immediate relief and sustainable long-term opportunities.</p>
-        </div>
-
-        <div class="programs-grid">
-          <!-- Program 1: Education -->
-          <article class="program-card animate-on-scroll">
-            <div class="program-card-image">
-              <!-- REPLACE: education program image -->
-              <img src="images/education.svg" alt="Education initiative">
-              <span class="program-card-tag">Education</span>
-            </div>
-            <div class="program-card-body">
-              <h3 class="program-card-title">Educational Support &amp; Scholarships</h3>
-              <p class="program-card-desc">Providing learning materials, tuition support, and scholarships to bright, underprivileged students to keep them in school.</p>
-              <a href="programs.html#education" class="program-card-link">Learn More &rarr;</a>
-            </div>
-          </article>
-
-          <!-- Program 2: Food Assistance -->
-          <article class="program-card animate-on-scroll">
-            <div class="program-card-image">
-              <!-- REPLACE: food assistance program image -->
-              <img src="images/food-assistance.svg" alt="Food assistance initiative">
-              <span class="program-card-tag">Nutrition</span>
-            </div>
-            <div class="program-card-body">
-              <h3 class="program-card-title">Food Assistance Programs</h3>
-              <p class="program-card-desc">Distributing essential food packages and nutrition kits to vulnerable families facing food insecurity and economic hardship.</p>
-              <a href="programs.html#food-assistance" class="program-card-link">Learn More &rarr;</a>
-            </div>
-          </article>
-
-          <!-- Program 3: Winter Support -->
-          <article class="program-card animate-on-scroll">
-            <div class="program-card-image">
-              <!-- REPLACE: winter clothing distribution image -->
-              <img src="images/winter-support.svg" alt="Winter clothing initiative">
-              <span class="program-card-tag">Seasonal Relief</span>
-            </div>
-            <div class="program-card-body">
-              <h3 class="program-card-title">Winter Clothing Distribution</h3>
-              <p class="program-card-desc">Delivering warm blankets, heavy coats, and winter essentials to children, elders, and families during cold weather months.</p>
-              <a href="programs.html#winter-support" class="program-card-link">Learn More &rarr;</a>
-            </div>
-          </article>
-        </div>
-
-        <div style="text-align: center; margin-top: 48px;" class="animate-on-scroll">
-          <a href="programs.html" class="btn btn-secondary">View All Programs &amp; Initiatives</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== IMPACT STATISTICS ==================== -->
-    <section class="section section-dark" aria-labelledby="impact-heading">
-      <div class="container">
-        <div class="section-header text-center animate-on-scroll">
-          <div class="eyebrow">Our Reach</div>
-          <h2 id="impact-heading" style="color:var(--surface-white);">Measuring Our Humanitarian Commitment</h2>
-          <p style="color:rgba(255,255,255,0.8);">Driven by transparent action and direct community engagement.</p>
-        </div>
-
-        <div class="impact-grid">
-          <div class="impact-card animate-on-scroll">
-            <div class="impact-number"><span class="count-up" data-target="100">0</span>+</div>
-            <div class="impact-label">Families Supported</div>
-            <span class="impact-placeholder-badge">Impact metrics coming soon</span>
-          </div>
-
-          <div class="impact-card animate-on-scroll">
-            <div class="impact-number"><span class="count-up" data-target="5">0</span>+</div>
-            <div class="impact-label">Key Initiatives Delivered</div>
-            <span class="impact-placeholder-badge">Impact metrics coming soon</span>
-          </div>
-
-          <div class="impact-card animate-on-scroll">
-            <div class="impact-number"><span class="count-up" data-target="10">0</span>+</div>
-            <div class="impact-label">Communities Reached</div>
-            <span class="impact-placeholder-badge">Impact metrics coming soon</span>
-          </div>
-
-          <div class="impact-card animate-on-scroll">
-            <div class="impact-number"><span class="count-up" data-target="100">0</span>%</div>
-            <div class="impact-label">Direct Impact Commitment</div>
-            <span class="impact-placeholder-badge">100% Family-Led Transparency</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== GET INVOLVED CTA ==================== -->
-    <section class="section section-white" aria-labelledby="cta-heading">
-      <div class="container text-center animate-on-scroll" style="max-width:820px;">
-        <div class="eyebrow eyebrow-dark">Join Our Mission</div>
-        <h2 id="cta-heading" style="margin-bottom:20px;">Together, We Can Create Lasting Change.</h2>
-        <p class="lead-text" style="margin-bottom:36px;">
-          Whether through direct support, volunteering, or organizational partnerships, your involvement enables us to expand our educational, healthcare, and relief programs to more communities in need.
-        </p>
-        <div style="display:flex; justify-content:center; gap:16px; flex-wrap:wrap;">
-          <a href="get-involved.html" class="btn btn-primary">Support Our Mission</a>
-          <a href="partnerships.html" class="btn btn-outline-green">Partner With Us</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <div class="brand-name" style="color:var(--gold); font-size:1.3rem;">MUSTAFA FAMILY FOUNDATION</div>
-          <p>
-            Established on 22 September 2023 by Montasir Mustafa in honor of the 23rd wedding anniversary of Didarul Mustafa and Rokshan Ara Begum. Dedicated to dignity, education, healthcare, and community support.
-          </p>
-        </div>
-
-        <div>
-          <h4 class="footer-title">Navigation</h4>
-          <ul class="footer-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="programs.html">Our Programs</a></li>
-            <li><a href="get-involved.html">Get Involved</a></li>
-            <li><a href="partnerships.html">Partnership Requests</a></li>
-            <li><a href="contact.html">Contact Us</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 class="footer-title">Our Work</h4>
-          <ul class="footer-links">
-            <li><a href="programs.html#education">Educational Support</a></li>
-            <li><a href="programs.html#food-assistance">Food Assistance</a></li>
-            <li><a href="programs.html#winter-support">Winter Clothing Relief</a></li>
-            <li><a href="programs.html#healthcare">Healthcare Aid</a></li>
-            <li><a href="programs.html#humanitarian">Humanitarian Support</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h4 class="footer-title">Contact &amp; Connect</h4>
-          <ul class="footer-links" style="color:rgba(255,255,255,0.75);">
-            <li><strong>Email:</strong> <a href="mailto:mustafafamilyfoundation@gmail.com" style="color:inherit;">mustafafamilyfoundation@gmail.com</a></li>
-            <li><strong>Phone:</strong> <a href="tel:01701256639" style="color:inherit;">01701256639</a></li>
-            <li><strong>Address:</strong> Chattogram, Bangladesh</li>
-            <li><strong>Social:</strong> [Social links to be added]</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <div>&copy; 2026 Mustafa Family Foundation. All rights reserved.</div>
-        <div>Non-profit, non-governmental organization (NGO) &bull; mustafafamilyfoundation.com</div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Back to Top Button -->
-  <button class="back-to-top" aria-label="Back to top of page">&uarr;</button>
-
-  <!-- JavaScript Script -->
-  <script src="js/main.js"></script>
+<section class="band"><div class="wrap ways" style="margin-top:0">
+  <div><h2>Volunteer</h2><p class="measure" style="margin-top:.8rem">Help hand out winter clothing and food, or join a community survey.</p><a href="contact.html?subject=Volunteer">Offer your time</a></div>
+  <div><h2>Work with us</h2><p class="measure" style="margin-top:.8rem">NGOs, community groups and individuals can apply for funding or a joint project.</p><a href="partnerships.html">Send a proposal</a></div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="foot-grid">
+    <div><a class="brand" href="index.html"><svg class="mark" viewBox="0 0 775 669" aria-hidden="true"><path d="M0 669L138 0H149L334 358L387 483L444 355L622 0H632L775 669H676L588 263L553 355L390 669H384L224 355L181 263L101 669Z"/></svg><span>Mustafa Family<br>Foundation</span></a><p class="measure">Started on 22 September 2023 in honour of Didarul Mustafa and Rokshan Ara Begum.</p></div>
+    <div><h2>Foundation</h2><ul><li><a href="about.html">About</a></li><li><a href="programs.html">Programs</a></li><li><a href="get-involved.html">Get involved</a></li><li><a href="gift.html">Anniversary card</a></li><li><a href="partnerships.html">Partnerships</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div><h2>Programs</h2><ul><li><a href="programs.html#education">Education</a></li><li><a href="programs.html#food-assistance">Food</a></li><li><a href="programs.html#winter-support">Winter</a></li><li><a href="programs.html#healthcare">Healthcare</a></li><li><a href="programs.html#humanitarian">Emergencies</a></li><li><a href="programs.html#community">Community</a></li></ul></div>
+    <div><h2>Contact</h2><ul><li><a href="mailto:mustafafamilyfoundation@gmail.com">mustafafamilyfoundation@gmail.com</a></li><li><a href="tel:+8801701256639">01701256639</a></li><li>Chattogram, Bangladesh</li></ul></div>
+  </div>
+  <p class="foot-end">© 2026 Mustafa Family Foundation</p>
+</div></footer>
+<script type="application/json" id="ui-text">{"menu":"Menu","close":"Close","copied":"Copied","copyFailed":"Couldn’t copy","copyMessage":"Copy message","yourMessage":"Your message","sending":"Sending","sent":"Sent. Thank you, we have your message.","sendFailed":"That didn’t send. Copy your message and email it to mustafafamilyfoundation@gmail.com.","ready":"Your message is ready but not sent yet. How would you like to send it?","bySms":"Text message","byEmail":"Email","noApp":"Nothing opened? Copy the message and send it to 01701256639 or mustafafamilyfoundation@gmail.com.","selected":"Number selected","pasteIt":"Your message is long, so we copied it for you. Paste it into the email."}</script>
+<script src="js/main.js" defer></script>
+<script src="js/kantha.js" defer></script>
 </body>
 </html>
